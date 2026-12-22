@@ -1,0 +1,44 @@
+/* Site d'Écho : La Saga des Cinq Piliers. Créé par BTV. */
+:root { --nuit: #0a1b2b; --nuit2: #12283a; --trait: #2b4c60; --or: #f0a63c; --or2: #ffe3a1; --eau: #66d0bc; --clair: #eaf1ec; --doux: #a9c1c6; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--nuit); color: var(--clair); font: 17px/1.65 "Segoe UI", system-ui, sans-serif; }
+a { color: var(--eau); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+h1, h2, h3 { font-family: Bahnschrift, "Segoe UI Semibold", sans-serif; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 40px; margin: 0 0 12px; } h2 { font-size: 29px; margin: 0 0 14px; color: var(--or2); } h3 { font-size: 20px; margin: 0 0 6px; }
+p { max-width: 68ch; }
+nav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; padding: 12px 5vw; background: var(--nuit); border-bottom: 1px solid var(--trait); }
+nav a { color: var(--clair); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav a:hover, nav a[aria-current] { border-color: var(--or); }
+nav .marque { font: 700 21px Bahnschrift, sans-serif; color: var(--or); margin-right: auto; }
+main > section { padding: 56px 5vw; max-width: 1180px; margin: auto; }
+.accueil { position: relative; max-width: none; min-height: 600px; display: grid; place-items: center; text-align: center; padding: 40px 5vw 56px; background: linear-gradient(#0a1b2b22, #0a1b2b66 60%, var(--nuit)), url(images/fond.png) center 40% / cover; image-rendering: pixelated; }
+.accueil img { width: min(620px, 90vw); height: auto; image-rendering: auto; }
+.accueil p { margin: 8px auto 22px; font-size: 20px; text-shadow: 0 1px 6px #000; }
+.bouton { display: inline-block; background: var(--or); color: var(--nuit); font-weight: 700; text-decoration: none; padding: 12px 26px; border-radius: 6px; margin: 4px; }
+.bouton:hover { background: var(--or2); }
+.bouton.second { background: var(--nuit2); color: var(--clair); border: 1px solid var(--eau); }
+.regions { border-top: 1px solid var(--trait); }
+.regions > div { display: grid; grid-template-columns: 200px 1fr; gap: 8px 32px; padding: 22px 0; border-bottom: 1px solid var(--trait); }
+.regions p { margin: 0; }
+.perso { display: grid; grid-template-columns: 220px 1fr; gap: 10px 36px; padding: 34px 0; border-top: 1px solid var(--trait); }
+.perso h3 { font-size: 25px; color: var(--or2); }
+.perso .role { color: var(--eau); margin: 0; }
+.perso dl { margin: 14px 0 0; font-size: 15px; } .perso dt { color: var(--doux); } .perso dd { margin: 0 0 8px; }
+.perso blockquote { margin: 14px 0; font-style: italic; color: var(--or2); }
+.cote { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 44px; align-items: start; }
+.cote > aside { position: sticky; top: 76px; } .cote > aside a { display: block; padding: 5px 0; text-decoration: none; }
+.cote article > section { padding: 0 0 48px; }
+.defile { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th { text-align: left; color: var(--or2); } th, td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--trait); vertical-align: top; }
+.filtre { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+input, select { font: inherit; color: var(--clair); background: var(--nuit2); border: 1px solid var(--trait); border-radius: 6px; padding: 9px 12px; }
+.dex { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 26px; list-style: none; padding: 0; }
+.dex li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--trait); padding: 6px 0; } .dex small { color: var(--doux); text-align: right; }
+details { border-bottom: 1px solid var(--trait); padding: 12px 0; } summary { cursor: pointer; color: var(--or2); font-weight: 600; }
+.note { color: var(--doux); font-size: 15px; }
+footer { border-top: 1px solid var(--trait); padding: 28px 5vw; color: var(--doux); font-size: 15px; } footer strong { color: var(--or2); }
+@media (max-width: 760px) { h1 { font-size: 31px; } .perso, .regions > div, .cote { grid-template-columns: minmax(0, 1fr); } .cote > aside { position: static; } .accueil { min-height: 480px; } nav .marque { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

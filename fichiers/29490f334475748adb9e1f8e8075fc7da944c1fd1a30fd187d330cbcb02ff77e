@@ -1,0 +1,34 @@
+{
+  "id": "test_tournoi",
+  "name": "Tournoi de test",
+  "player_rating": 60,
+  "phases": [
+    {
+      "type": "groups",
+      "name": "Poules",
+      "groups": 2,
+      "size": 4,
+      "qualify": 2,
+      "points": { "win": 3, "loss": 0 },
+      "venues": ["Stade Aurore", "Stade Zénith"]
+    },
+    {
+      "type": "bracket",
+      "name": "Tableau final",
+      "size": 4,
+      "venue": "Colisée de Valdoré",
+      "troop_id": 5
+    }
+  ],
+  "rules": { "heal_between": true },
+  "rival": { "id": "noa" },
+  "competitors": [
+    { "id": "noa", "name": "Noa", "trainer": "trainer_1", "rating": 80, "protected": true },
+    { "id": "t0", "trainer": "trainer_0", "rating": 70 },
+    { "id": "t2", "trainer": "trainer_2", "rating": 65 },
+    { "id": "t3", "trainer": "trainer_3", "rating": 60 },
+    { "id": "t4", "trainer": "trainer_4", "rating": 55 },
+    { "id": "t5", "trainer": "trainer_5", "rating": 50 },
+    { "id": "t6", "trainer": "trainer_6", "rating": 45 }
+  ]
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personnages | Écho : La Saga des Cinq Piliers</title>
+<link rel="icon" href="images/icone.png"><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="personnages.html">
+<main><section>
+<h1>Les personnages</h1>
+<p>Voici ce que tout le monde sait d'eux à Valdoré, en l'an 1020. Leurs secrets se découvrent dans le jeu.</p>
+<div id="persos"></div>
+</section></main>
+<script>
+const PERSOS = [
+ ["La famille Vasseur"],
+ ["Aurèle Vasseur", "La légende disparue", "22 ans à sa disparition", "Bourg-Brume",
+  "Un enfant silencieux, devenu Champion de Valdoré à douze ans. L'année suivante, il laisse son titre sans un mot et se retire au Mont Écho. On l'a revu trois fois en dix ans, chaque fois au moment où une région allait sombrer. En 998, il gagne le Tournoi des Cinq Ligues sans perdre un seul Pokémon, puis refuse la coupe et repart en bateau.",
+  "Une écharpe grise trop longue, des cheveux noirs en bataille, une veste rapiécée qu'il n'a jamais voulu changer.", "Il ne parlait pas parce qu'il écoutait.", "Hélène, sa mère"],
+ ["Noa Vasseur", "Ton rival", "11 ans", "Bourg-Brume",
+  "Neveu ou nièce d'Aurèle, selon le héros que tu choisis. Brillant, arrogant et drôle, Noa en a assez qu'on lui parle de son oncle. Au laboratoire, Noa prend toujours le Pokémon qui a l'avantage sur le tien. Et Noa entend la voix, comme toi, même si l'avouer lui coûte.",
+  "La même écharpe grise que son oncle, trouvée dans un carton au grenier."],
+ ["Hélène Vasseur", "Gardienne du phare", "65 ans", "Phare de Bourg-Brume",
+  "La mère d'Aurèle. Douce, têtue, elle n'a jamais accepté qu'on parle de son fils au passé. Toutes les nuits depuis vingt ans, elle laisse la lampe du phare allumée pour qu'il retrouve le chemin.", null],
+ ["Clémence Vasseur", "Fleuriste", "46 ans", "Serre de Ville-Saule",
+  "La sœur aînée d'Aurèle et la mère de Noa. Elle est en colère contre son frère depuis vingt ans, et elle s'inquiète de voir Noa partir sur les routes à son tour.", null],
+ ["Les proches"],
+ ["Pr Maëlle Tanneur", "Professeure Pokémon", "44 ans", "Laboratoire de Bourg-Brume",
+  "Elle étudie les résonances, ces échos que certains dresseurs disent entendre. Elle a voyagé avec Aurèle quand elle était jeune, et faisait partie de l'expédition partie le chercher. C'est elle qui te confie ton premier Pokémon et ton Pokédex.",
+  "Une blouse tachée d'encre et des lunettes relevées dans les cheveux."],
+ ["Grand-mère Odile", "Ancienne Championne d'Arène", "75 ans", "Bourg-Brume",
+  "Pince-sans-rire et redoutable aux cartes. Elle a vu grandir Aurèle et raconte à tout le monde qu'elle l'a battu une fois, quand il avait neuf ans. Va la voir avant de partir : elle a des chaussures pour toi.", null],
+ ["Bastien", "Champion de type Roche", "40 ans", "Hameau de Silex",
+  "Un ancien mineur, grand, lent à parler et généreux. Il a perdu son métier quand le Consortium a fermé la mine. Son arène tient grâce aux habitants. Il n'apparaît pas encore dans la version actuelle.", null],
+ ["Corentin Marek", "Champion de type Dragon", "42 ans", "Haut-Écho",
+  "L'ancien rival d'Aurèle. Chaque année, le jour de la disparition, il monte seul au Mont Écho et en redescend seul. Il n'apparaît pas encore dans la version actuelle.", "Une carrure de lutteur, des cheveux gris coupés court, une vieille brûlure à l'avant-bras."],
+ ["Ville-Saule"],
+ ["Lise", "Championne de type Plante", null, "Arène de Ville-Saule",
+  "Jardinière avant d'être Championne. Elle ne quitte presque jamais son Jardin des Quatre Sources, dont sa mère a installé les vannes. Ses apprentis disent qu'elle leur a appris à perdre comme on taille un rosier : on coupe, et ça repousse plus fort.", null],
+ ["Timéo", "Un garçon qui court vite", null, "Rue du Marché",
+  "Il traîne près des étals de Ville-Saule, et il a une bonne raison de le faire. À toi de voir ce que tu en fais.", null],
+ ["Lumen"],
+ ["Silas Morven", "Directeur du Consortium Lumen", "50 ans", "Cité Lumen",
+  "L'homme qui a remis la lumière à Valdoré, ou celui qui l'a achetée, selon la personne qui te répond. Il croit sincèrement agir pour le bien de tous. Il n'apparaît pas encore dans la version actuelle.", null],
+ ["Livia Kessel", "Cheffe de la sécurité du Consortium", "35 ans", "Cité Lumen",
+  "Fille du chef du Syndicat Cendre, l'organisation qu'Aurèle a fait tomber quand il avait onze ans. Elle n'apparaît pas encore dans la version actuelle.", null],
+ ["Les agents Lumen", "Employés en uniforme", null, "Un peu partout",
+  "Ils posent des relais, mesurent des terrains et répondent poliment qu'ils font leur travail. Le premier que tu croiseras garde une clairière de la Route 1.", null]
+];
+document.getElementById("persos").innerHTML = PERSOS.map(p => p.length === 1 ? `<h2 style="margin-top:48px">${p[0]}</h2>` : `
+<div class="perso"><div><h3>${p[0]}</h3><p class="role">${p[1]}</p><dl>${p[2] ? `<dt>Âge</dt><dd>${p[2]}</dd>` : ""}<dt>Où</dt><dd>${p[3]}</dd></dl></div>
+<div><p>${p[4]}</p>${p[6] ? `<blockquote>« ${p[6]} »<br><small>${p[7]}</small></blockquote>` : ""}${p[5] ? `<p class="note">${p[5]}</p>` : ""}</div></div>`).join("");
+</script>
+<script src="site.js"></script>
+</body></html>
