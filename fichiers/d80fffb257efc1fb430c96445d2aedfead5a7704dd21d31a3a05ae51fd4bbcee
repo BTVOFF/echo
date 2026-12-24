@@ -1,3 +1,17 @@
+# Version 0.7.0 : 24 décembre 2026
+Les menus, les combats et les attaques font peau neuve, dans l'esprit des jeux DS.
+## Nouveautés
+- Ton héros ou ton héroïne porte maintenant une casquette ou un bonnet rouge et doré, sur la carte comme en combat.
+- Tous les menus sont refaits en rouge, crème et or : menu principal, équipe, sac, fiche, Pokédex, boutique, sauvegarde et options.
+- Une nouvelle carte de dresseur, avec un emplacement pour chaque badge.
+## Combats
+- Un nouveau panneau de commandes : une grande touche ATTAQUE, puis SAC, FUITE et POKÉMON en dessous.
+- Toutes les attaques ont été redessinées, plus fines et plus lumineuses : vrais éclairs, grande vague, crocs, flammes et éclats.
+- Les Pokémon s'affichent à leur taille d'origine, bien nets, avec une ombre ronde. Ils ne sont plus déformés.
+## Corrections
+- Les arbustes à couper et les rochers à casser ne sont plus cachés par le décor.
+## Bon à savoir
+- Les sauvegardes des versions précédentes restent compatibles : ton personnage change de tenue tout seul.
 # Version 0.6.0 : 23 décembre 2026
 Tout prend vie : les Pokémon bougent, les attaques ont leurs effets et Valdoré a ses propres habitants.
 ## Nouveautés
