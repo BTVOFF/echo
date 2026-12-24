@@ -11,6 +11,7 @@ const T_S = ["Pokémon", "Types", "Niveaux", "Fréquence"], T_D = ["Dresseur", "
 table("sauvages2", T_S, sauvages(JEU.sauvages2)); table("sauvages3", T_S, sauvages(JEU.sauvages3));
 table("r2", T_D, dresseurs(JEU.route2)); table("r3", T_D, dresseurs(JEU.grottes)); table("arene2-t", T_D, dresseurs(JEU.arene2));
 table("bastien", ["Pokémon", "Niveau"], JEU.bastien.map(p => [p.nom, p.niveau]));
+table("villes", T_D, dresseurs(JEU.villes)); table("peche-t", ["Lieu", "Pokémon et niveaux"], JEU.peche.map(p => [p.lieu, p.especes.map(e => `${e.nom} ${e.min} à ${e.max}`).join(", ")]));
 table("r1", ["Dresseur", "Équipe et niveaux"], JEU.route1.map(d => [`${d.nom}, ${d.classe}`, equipe(d.equipe)]));
 table("arene-t", ["Dresseur", "Équipe et niveaux"], JEU.arene.map(d => [`${d.nom}, ${d.classe}`, equipe(d.equipe)]));
 table("lise", ["Pokémon", "Niveau"], JEU.lise.map(p => [p.nom, p.niveau]));
