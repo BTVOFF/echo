@@ -1,3 +1,15 @@
+# Version 0.8.1 : 25 décembre 2026
+Les intérieurs changent de peau : chaque pièce est maintenant dans le même style que les villes et les routes.
+## Nouveautés
+- 39 pièces refaites avec un mobilier dessiné pour le jeu, dans le style des jeux DS : la chapelle, le musée, la Tour des Murmures, les bains, le laboratoire, la criée et beaucoup de maisons.
+- Chaque lieu a ses propres murs, son sol et ses couleurs.
+- Les meubles montrent enfin ce que racontent les textes : le trophée d'Odile, le canapé doré des Vasseur, les bacs de la criée, le miroir de Madame Kerbrat.
+## Corrections
+- Les meubles trop plats ou trop brillants ont disparu.
+- Aucun objet ne bloque plus l'accès à un autre dans ces pièces.
+- À Ville-Saule, les doubles portes de la serre et de la halle s'ouvrent des deux côtés.
+## Bon à savoir
+- Les sauvegardes des versions précédentes restent compatibles.
 # Version 0.8.0 : 24 décembre 2026
 Valdoré devient une vraie région : de grandes villes, des lieux de légende, des quêtes et une nuit où tout s'éteint.
 ## Nouveautés
