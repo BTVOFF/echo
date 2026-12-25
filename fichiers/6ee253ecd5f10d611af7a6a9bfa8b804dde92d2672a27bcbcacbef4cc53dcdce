@@ -1,3 +1,17 @@
+# Version 0.8.2 : 25 décembre 2026
+Les intérieurs prennent du relief, et le journal te dit enfin où aller.
+## Nouveautés
+- Les 51 intérieurs sont refaits : meubles, murs et sols ont du volume, de la lumière et des ombres, dans le même style que les villes et les routes.
+- Un nouveau journal de quêtes : chaque fiche dit quoi faire, où aller, ce qu'il reste à trouver, qui voir et ce que tu gagnes. La deuxième page raconte ce que tu as déjà fait.
+- Une bannière annonce chaque nouvelle quête et chaque nouvel objectif, et te rappelle l'objectif en cours quand tu reprends ta partie.
+- La carte de la région montre des repères : rouge pour l'histoire, bleu pour les quêtes annexes.
+## Corrections
+- Les murs invisibles trouvés dans les villes, sur les routes et dans les bâtiments ont disparu.
+- Des objets coupés ou mal placés ont été repris.
+- À Bourg-Brume, on ne peut plus contourner la gardienne au début de l'aventure.
+- Sur la jetée, Noa arrive toujours à pied.
+## Bon à savoir
+- Les sauvegardes des versions précédentes restent compatibles.
 # Version 0.8.1 : 25 décembre 2026
 Les intérieurs changent de peau : chaque pièce est maintenant dans le même style que les villes et les routes.
 ## Nouveautés
