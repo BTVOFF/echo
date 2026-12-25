@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personnages | Écho : La Saga des Cinq Piliers</title>
+<meta name="description" content="Les personnages d'Écho, un jeu de fans gratuit en cours de développement : la famille Vasseur, les Champions de Valdoré, le Consortium Lumen et ceux qui veillent.">
+<meta property="og:title" content="Les personnages d'Écho"><meta property="og:image" content="https://btvoff.github.io/echo/images/partage.png"><meta name="theme-color" content="#b22a2f">
 <link rel="icon" href="images/icone.png"><link rel="stylesheet" href="style.css">
 </head>
 <body data-page="personnages.html">
-<main><section>
-<h1>Les personnages</h1>
-<p>Voici ce que tout le monde sait d'eux à Valdoré, en l'an 1020. Leurs secrets se découvrent dans le jeu.</p>
+<main>
+<header class="titre-page voile haut" style="--img:url(images/cine/bourg.png)"><h1>Les personnages</h1><p>Voici ce que tout le monde sait d'eux à Valdoré, en l'an 1020. Leurs secrets se découvrent dans le jeu.</p></header>
 <div id="persos"></div>
-</section></main>
-<script>
-const PERSOS = [
+</main>
+<script src="marche.js"></script><script src="notes.js"></script><script src="site.js"></script>
+<script>const PERSOS = [
  ["La famille Vasseur"],
  ["Aurèle Vasseur", "La légende disparue", "22 ans à sa disparition", "Bourg-Brume",
   "Un enfant silencieux, devenu Champion de Valdoré à douze ans. L'année suivante, il laisse son titre sans un mot et se retire au Mont Écho. On l'a revu trois fois en dix ans, chaque fois au moment où une région allait sombrer. En 998, il gagne le Tournoi des Cinq Ligues sans perdre un seul Pokémon, puis refuse la coupe et repart en bateau.",
@@ -58,9 +59,27 @@ const PERSOS = [
  ["Les agents Lumen", "Employés en uniforme", null, "Un peu partout",
   "Ils posent des relais, mesurent des terrains et répondent poliment qu'ils font leur travail. Le premier que tu croiseras garde une clairière de la Route 1.", null]
 ];
-document.getElementById("persos").innerHTML = PERSOS.map(p => p.length === 1 ? `<h2 style="margin-top:48px">${p[0]}</h2>` : `
-<div class="perso"><div><h3>${p[0]}</h3><p class="role">${p[1]}</p><dl>${p[2] ? `<dt>Âge</dt><dd>${p[2]}</dd>` : ""}<dt>Où</dt><dd>${p[3]}</dd></dl></div>
-<div><p>${p[4]}</p>${p[6] ? `<blockquote>« ${p[6]} »<br><small>${p[7]}</small></blockquote>` : ""}${p[5] ? `<p class="note">${p[5]}</p>` : ""}</div></div>`).join("");
+// L'image de chaque personnage : portraits (images/persos), marche (images/marche.png), ou scène
+const IMAGES = {
+  "Aurèle Vasseur": { scene: "aurele" }, "Noa Vasseur": { p: ["noa_m", "noa_f"] }, "Hélène Vasseur": { p: ["helene"] }, "Clémence Vasseur": { p: ["clemence"] },
+  "Pr Maëlle Tanneur": { p: ["tanneur"] }, "Grand-mère Odile": { p: ["odile"] }, "Bastien": { p: ["bastien"], badge: "silex" }, "Corentin Marek": {},
+  "Lise": { p: ["lise"], badge: "saule" }, "Timéo": { p: ["timeo"] }, "Yann et Gwen": { p: ["yann", "gwen"] }, "Mamm Enora": { p: ["conteuse"] }, "Maître Goran": { p: ["goran"] }, "Mathilde Rey": { p: ["mathilde"] },
+  "Silas Morven": {}, "Livia Kessel": { p: ["livia"] }, "Pia Rovel": { p: ["pia"] }, "Les agents Lumen": { p: ["agent", "technicienne"] }
+};
+const portrait = nom => {
+  const i = IMAGES[nom] || {};
+  if (i.scene) return `<div class="port"><img class="scene" src="images/cine/${i.scene}.png" alt="${nom}, de dos face au Mont Écho"></div>`;
+  if (!i.p) return `<div class="port absent"><div class="inconnu" aria-hidden="true">?</div><span>Pas encore dans le jeu</span></div>`;
+  return `<div class="port">${i.p.length > 1 ? `<div class="paire">${i.p.map(x => `<img src="images/persos/${x}.png" alt="">`).join("")}</div>` : `<img src="images/persos/${i.p[0]}.png" alt="">`}<div class="pas" aria-hidden="true">${i.p.map(marcheur).join("")}</div></div>`;
+};
+const carte = p => `<article class="fen perso">${portrait(p[0])}<div class="c"><h3>${p[0]}${IMAGES[p[0]]?.badge ? BADGES[IMAGES[p[0]].badge] : ""}</h3><p class="role">${p[1]}</p>
+<dl>${p[2] ? `<div><dt>Âge</dt><dd>${p[2]}</dd></div>` : ""}<div><dt>Où</dt><dd>${p[3]}</dd></div></dl><p>${p[4]}</p>${p[5] ? `<p class="note">${p[5]}</p>` : ""}${p[6] ? `<blockquote>« ${p[6]} »<br><small>${p[7]}</small></blockquote>` : ""}</div></article>`;
+// Toi d'abord, puis les groupes, qui alternent papier et nuit
+const FONDS = { "La famille Vasseur": ["bleue", "toits"], "Les proches": ["", "foret"], "Ville-Saule": ["verte", "toits"], "Ceux qui veillent": ["", "sapins"], "Lumen": ["bleue", ""] };
+const groupes = [["Toi", [["Toi", "Le héros ou l'héroïne de l'aventure", "11 ans", "Bourg-Brume", "Tu choisis ton apparence, ton nom et ton origine : l'enfant de la Brume, de l'arène, de Cendre, de l'expédition ou de Lumen. Elle change ce que les gens savent de toi. Le reste, c'est toi qui l'écris : tes choix nourrissent ta Gloire, ton Savoir et ton Honneur.", null]]]];
+PERSOS.forEach(p => p.length === 1 ? groupes.push([p[0], []]) : groupes[groupes.length - 1][1].push(p));
+IMAGES.Toi = { p: ["heros_m", "heros_f"] };
+document.getElementById("persos").innerHTML = groupes.map(([nom, l]) => { const [fond, bord] = FONDS[nom] || ["", "sapins"]; return `<section class="bande ${fond}"><h2>${nom}</h2><div class="gens">${l.map(carte).join("")}</div>${bord ? `<div class="bord ${bord}"></div>` : ""}</section>`; }).join("");
+document.querySelectorAll('.paire img[src*="heros_"]').forEach(i => { i.src = i.src.replace(/heros_(.)\.png/, "heros_$1_face.png"); });
 </script>
-<script src="site.js"></script>
 </body></html>

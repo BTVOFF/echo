@@ -3,202 +3,211 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wiki | Écho : La Saga des Cinq Piliers</title>
+<meta name="description" content="Le wiki illustré d'Écho, un jeu de fans gratuit en cours de développement : cartes annotées, bâtiments, quêtes, dresseurs, arènes, Pokémon et objets de Valdoré.">
+<meta property="og:title" content="Le wiki d'Écho"><meta property="og:image" content="https://btvoff.github.io/echo/images/partage.png"><meta name="theme-color" content="#b22a2f">
 <link rel="icon" href="images/icone.png"><link rel="stylesheet" href="style.css">
 </head>
 <body data-page="wiki.html">
-<main><section>
-<h1>Le wiki</h1>
-<p>L'aide de jeu pour la version actuelle, du réveil à Bourg-Brume jusqu'à la nuit sans lampe. Les solutions des énigmes sont repliées : ouvre-les seulement si tu bloques.</p>
-<div class="cote">
-<aside><a href="#debut">Bien commencer</a><a href="#regles">Niveaux et régions</a><a href="#carte">La carte de Valdoré</a><a href="#quetes">Quêtes</a><a href="#legendes">Légendes</a><a href="#bourg">Bourg-Brume</a><a href="#route1">Route 1</a><a href="#saule">Ville-Saule</a><a href="#arene">Arène de Lise</a><a href="#route2">Route 2</a><a href="#grottes">Grottes de Silex</a><a href="#silex">Hameau de Silex</a><a href="#arene2">Arène de Bastien</a><a href="#nuit">La nuit sans lampe</a><a href="#peche">Pêche</a><a href="#objets">Objets utiles</a><a href="#cs">Capacités secrètes</a><a href="#ct">Capacités techniques</a><a href="#dex">Pokédex par région</a><a href="#aide">Problèmes et réglages</a></aside>
-<article>
-<section id="debut"><h2>Bien commencer</h2>
-<ol>
-<li>Choisis ton origine. Elle ne change pas la difficulté, mais elle change des dialogues et ta réputation de départ.</li>
-<li>Sors de chez toi : ton personnage descend à la jetée, où l'histoire commence.</li>
-<li>Va au laboratoire. Tu choisis entre Brindibou, Feunnec et Otaquin, puis Noa te défie. Perdre ce combat ne bloque rien.</li>
-<li>Parle à Grand-mère Odile, devant chez elle. Elle te donne les Chaussures de course : ensuite, tu cours tout le temps.</li>
-<li>Le Centre Pokémon et la Boutique ont chacun leur bâtiment. Le lit de ta chambre soigne aussi ton équipe.</li>
-<li>La gardienne, à l'est du bourg, ouvre la Route 1 une fois que tu as ton Pokémon.</li>
-</ol></section>
+<main>
+<header class="titre-page voile haut" id="haut" style="--img:url(images/cine/phare.png)"><h1>Le wiki de Valdoré</h1><p>L'aide de jeu pour la version actuelle, du réveil à Bourg-Brume jusqu'à la nuit sans lampe. Les solutions sont repliées : ouvre-les seulement si tu bloques.</p></header>
+<div class="wiki">
+<aside><details class="fen" id="sommaire" open><summary>Sommaire</summary><nav id="liens" aria-label="Chapitres du wiki"></nav></details></aside>
+<div>
+<div class="cherche"><input id="q" type="search" placeholder="Cherche un lieu, une quête, un Pokémon, un dresseur…" aria-label="Chercher dans le wiki" autocomplete="off"><ul id="trouves" hidden></ul></div>
+<div id="portail" class="tuiles"></div>
 
-<section id="regles"><h2>Niveaux et régions</h2>
+<section class="chap" id="debut" data-g="Débuter"><header class="ban" style="--img:url(images/vues/v_place.png)"><h2>Bien commencer</h2><p>Les premiers pas à Bourg-Brume, dans l'ordre.</p></header>
+<ol class="etapes">
+<li><div>Choisis ton origine. Elle ne change pas la difficulté, mais elle change des dialogues et ta réputation de départ.</div><img src="images/persos/heros_m_face.png" alt=""></li>
+<li><div>Sors de chez toi : ton personnage descend à la jetée, où l'histoire commence.</div><img src="images/vues/v_jetee.png" alt=""></li>
+<li><div>Va au laboratoire. Tu choisis entre Brindibou, Feunnec et Otaquin, puis Noa te défie. Perdre ce combat ne bloque rien.</div><img src="images/vues/c_starter.png" alt=""></li>
+<li><div>Parle à Grand-mère Odile, devant chez elle. Elle te donne les Chaussures de course : ensuite, tu cours tout le temps.</div><img src="images/persos/odile.png" alt=""></li>
+<li><div>Le Centre Pokémon et la Boutique ont chacun leur bâtiment. Le lit de ta chambre soigne aussi ton équipe.</div><img src="images/lieux/bourg_centre_soins.png" alt=""></li>
+<li><div>La gardienne, à l'est du bourg, ouvre la <a href="#route1">Route 1</a> une fois que tu as ton Pokémon.</div><img src="images/persos/gardienne.png" alt=""></li>
+</ol>
+<h3>Si tu perds un combat</h3>
+<p>Tu perds un peu d'argent et tu te réveilles au dernier Centre Pokémon où tu t'es soigné. Le dresseur t'attend au même endroit pour sa revanche.</p>
+</section>
+
+<section class="chap" id="regles" data-g="Débuter"><header class="ban" style="--img:url(images/cine/piliers.png)"><h2>Niveaux et régions</h2><p>Le plafond qui suit tes badges, et la règle des frontières.</p></header>
 <h3>Le plafond de niveau</h3>
 <p>Un Pokémon qui atteint le plafond ne gagne plus d'expérience. Le plafond monte à chaque badge de Champion.</p>
-<div class="defile"><table id="plafonds"></table></div>
-<h3 style="margin-top:28px">Changer de région</h3>
+<div class="paliers" id="plafonds"></div>
+<h3>Changer de région</h3>
 <p>Tes Pokémon et tes objets restent dans leur région tant que tu n'as pas gagné sa Ligue. Rien n'est perdu : tu les retrouves en revenant, et tu peux les emmener partout après ta victoire. Les autres régions ne sont pas encore jouables.</p>
 </section>
 
-<section id="carte"><h2>La carte de Valdoré</h2>
-<p>Dans le jeu, elle s'ouvre depuis ton sac. Les lieux jouables vont pour l'instant de Bourg-Brume au Hameau de Silex.</p>
-<p><img src="images/carte.png" alt="Carte de Valdoré : Bourg-Brume au bord de la mer, Ville-Saule, les Grottes et le Hameau de Silex, puis le Mont Écho" style="width:100%;height:auto;image-rendering:pixelated"></p></section>
+<section class="chap" id="quetes" data-g="Débuter"><header class="ban" style="--img:url(images/cine/voix.png)"><h2>Quêtes</h2><p>Douze quêtes, où les commencer et ce qu'elles rapportent.</p></header>
+<div class="texte2"><div><p>Dans le menu, ouvre « Quêtes ». Chaque fiche dit quoi faire, où aller, ce qu'il reste à trouver, qui voir et ce que tu gagnes.</p><p>La touche « Voir la carte » montre un repère à chaque endroit : rouge pour l'histoire, bleu pour les quêtes annexes. Plusieurs quêtes se terminent par un choix, et les habitants s'en souviennent.</p></div><div class="cadre"><img src="images/vues/c_journal.png" alt="Une fiche du journal de quêtes"></div></div>
+<h3>L'histoire</h3>
+<div class="quetes">
+<article class="quete"><img src="images/persos/heros_m_face.png" alt=""><div><h4>La voix dans la brume</h4><p>Quête principale, dès le début.</p><p class="gain">L'histoire de Valdoré</p></div></article>
+<article class="quete"><img src="images/persos/fillette.png" alt=""><div><h4>La neuvième lampe</h4><p>La petite Nine, au Hameau de Silex.</p><p class="gain" data-objet="CS06">CS06 Éclate-Roc</p>
+<details class="sol"><summary>Le chemin</summary><div><p>Écoute la petite Nine, parle à Madame Aubry, puis à Odette, la mécanicienne, puis au mineur Albin. Il te donne Éclate-Roc. La galerie murée est dans les Grottes, au nord des grands cristaux. Rapporte ce que tu y trouves au vieil Anatole.</p></div></details></div></article>
+<article class="quete"><img src="images/persos/lou.png" alt=""><div><h4>La nuit sans lampe</h4><p>Au Hameau de Silex, après le Badge Silex et la neuvième lampe. <a href="#nuit">Se préparer</a></p><p class="gain">La fin de cette partie de l'histoire</p></div></article>
+</div>
+<h3>Les quêtes annexes</h3>
+<div class="quetes">
+<article class="quete"><img src="images/persos/helene.png" alt=""><div><h4>La lampe d'Hélène</h4><p>Hélène, au bout de la jetée de Bourg-Brume.</p><p class="gain" data-objet="Pièce Rune">Pièce Rune</p>
+<details class="sol"><summary>Où trouver les trois huiles</summary><div><p>L'huile de poisson chez Yann, dans sa cabane de Bourg-Brume. L'huile de tournesol chez Madame Fleury, à Ville-Saule. La dernière chez Rosa, la cuisinière du Hameau de Silex. Rapporte chaque huile à Hélène avant de chercher la suivante.</p></div></details></div></article>
+<article class="quete"><img src="images/persos/gwen.png" alt=""><div><h4>Le bateau d'Ewen</h4><p>Gwen, à Bourg-Brume.</p><p class="gain" data-objet="Canne">Canne</p></div></article>
+<article class="quete"><img src="images/persos/goulven.png" alt=""><div><h4>Un bateau sans nom</h4><p>Goulven, au chantier naval.</p><p class="gain" data-objet="Scuba Ball">5 Scuba Ball</p></div></article>
+<article class="quete"><img src="images/persos/tanneur.png" alt=""><div><h4>Le carnet de la Professeure</h4><p>Professeure Tanneur, au laboratoire.</p><p class="gain" data-objet="Multi Exp">Multi Exp, puis Œuf Chance</p></div></article>
+<article class="quete"><img src="images/persos/kerbrat.png" alt=""><div><h4>Bleu de Ligue</h4><p>Madame Kerbrat, à Bourg-Brume.</p><p class="gain" data-objet="Grelot Zen">Grelot Zen</p>
+<details class="sol"><summary>Les trois boutons</summary><div><p>Grand-mère Odile en a un à Bourg-Brume, Monsieur Fleury en a un à Ville-Saule, et le mineur Simon a le dernier au Hameau de Silex.</p></div></details></div></article>
+<article class="quete"><img src="images/persos/conteuse.png" alt=""><div><h4>Les Légendes de Valdoré</h4><p>Mamm Enora, la conteuse de Bourg-Brume. <a href="#legendes">Les six lieux</a></p><p class="gain" data-objet="Grelot Coque">Grelot Coque</p></div></article>
+<article class="quete"><img src="images/persos/jardinier.png" alt=""><div><h4>Ouvrir ses propres chemins</h4><p>Le jardinier, près des fleurs, au nord-ouest de Ville-Saule.</p><p class="gain" data-objet="CS01">CS01 Coupe</p>
+<details class="sol"><summary>Les quatre piquets</summary><div><p>Ils sont plantés dans les fleurs, au bord du petit bassin, près de la maison au toit de chaume et au sud du lac. Tu peux aussi les afficher sur <a href="#saule">la carte de Ville-Saule</a>.</p></div></details></div></article>
+<article class="quete"><img src="images/persos/garde.png" alt=""><div><h4>Votre dossier est en cours</h4><p>Honorin, le garde de la Route 2.</p><p class="gain" data-objet="Loupe">Loupe</p>
+<details class="sol"><summary>Où aller</summary><div><p>Commence au bureau foncier de Lumen, à Ville-Saule. Fais signer le formulaire 11-B à Honorin, puis rends-le au guichet n° 2, pas au n° 1.</p></div></details></div></article>
+<article class="quete"><img src="images/persos/mathilde.png" alt=""><div><h4>Elle était montée</h4><p>Mathilde, dans la maison brûlée du Hameau.</p><p class="gain">L'amitié de Bastien</p></div></article>
+</div></section>
 
-<section id="quetes"><h2>Quêtes</h2>
-<p>Dans le menu, ouvre « Quêtes ». Chaque fiche dit quoi faire, où aller, ce qu'il reste à trouver, qui voir et ce que tu gagnes. La touche « Voir la carte » montre un repère à chaque endroit : rouge pour l'histoire, bleu pour les quêtes annexes. Plusieurs quêtes se terminent par un choix, et les habitants s'en souviennent.</p>
-<div class="defile"><table><tr><th>Quête</th><th>Où la commencer</th><th>Récompense</th></tr>
-<tr><td>La voix dans la brume</td><td>Quête principale</td><td>L'histoire de Valdoré</td></tr>
-<tr><td>La lampe d'Hélène</td><td>Hélène, au bout de la jetée de Bourg-Brume</td><td>Pièce Rune</td></tr>
-<tr><td>Le bateau d'Ewen</td><td>Gwen, à Bourg-Brume</td><td>Canne</td></tr>
-<tr><td>Un bateau sans nom</td><td>Goulven, au chantier naval</td><td>5 Scuba Ball</td></tr>
-<tr><td>Le carnet de la Professeure</td><td>Professeure Tanneur, au laboratoire</td><td>Multi Exp, puis Œuf Chance</td></tr>
-<tr><td>Bleu de Ligue</td><td>Madame Kerbrat, à Bourg-Brume</td><td>Grelot Zen</td></tr>
-<tr><td>Les Légendes de Valdoré</td><td>Mamm Enora, la conteuse de Bourg-Brume</td><td>Grelot Coque</td></tr>
-<tr><td>Ouvrir ses propres chemins</td><td>Le jardinier, près des fleurs, au nord-ouest de Ville-Saule</td><td>CS01 Coupe</td></tr>
-<tr><td>Votre dossier est en cours</td><td>Honorin, le garde de la Route 2</td><td>Loupe</td></tr>
-<tr><td>La neuvième lampe</td><td>La petite Nine, au Hameau de Silex</td><td>CS06 Éclate-Roc</td></tr>
-<tr><td>La nuit sans lampe</td><td>Au Hameau de Silex, après le Badge Silex et la neuvième lampe</td><td>La fin de cette partie de l'histoire</td></tr>
-<tr><td>Elle était montée</td><td>Mathilde, dans la maison brûlée du Hameau</td><td>L'amitié de Bastien</td></tr></table></div>
-<details><summary>La lampe d'Hélène : où trouver les trois huiles</summary><p>L'huile de poisson chez Yann, dans sa cabane de Bourg-Brume. L'huile de tournesol chez Madame Fleury, à Ville-Saule. La dernière chez Rosa, la cuisinière du Hameau de Silex. Rapporte chaque huile à Hélène avant de chercher la suivante.</p></details>
-<details><summary>Ouvrir ses propres chemins : les quatre piquets</summary><p>Ils sont plantés dans les fleurs, au bord du petit bassin, près de la maison au toit de chaume et au sud du lac.</p></details>
-<details><summary>Bleu de Ligue : les trois boutons</summary><p>Grand-mère Odile en a un à Bourg-Brume, Monsieur Fleury en a un à Ville-Saule, et le mineur Simon a le dernier au Hameau de Silex.</p></details>
-<details><summary>Votre dossier est en cours : où aller</summary><p>Commence au bureau foncier de Lumen, à Ville-Saule. Fais signer le formulaire 11-B à Honorin, puis rends-le au guichet n° 2, pas au n° 1.</p></details>
-<details><summary>La neuvième lampe : le chemin</summary><p>Écoute la petite Nine, parle à Madame Aubry, puis à Odette, la mécanicienne, puis au mineur Albin. Il te donne Éclate-Roc. La galerie murée est dans les Grottes, au nord des grands cristaux. Rapporte ce que tu y trouves au vieil Anatole.</p></details>
+<section class="chap" id="objets" data-g="Débuter"><header class="ban" style="--img:url(images/vues/c_sac.png)"><h2>Objets utiles</h2><p>Ce qui change vraiment ton aventure, et qui te le donne.</p></header>
+<div class="lots">
+<article class="lot"><i data-objet="Multi Exp"></i><h4>Multi Exp</h4><p>Toute l'équipe gagne de l'expérience.</p><small>La Professeure Tanneur, avec 10 espèces attrapées</small></article>
+<article class="lot"><i data-objet="Œuf Chance"></i><h4>Œuf Chance</h4><p>Le Pokémon qui le tient gagne plus d'expérience.</p><small>La Professeure Tanneur, avec 25 espèces</small></article>
+<article class="lot"><i data-objet="Pièce Rune"></i><h4>Pièce Rune</h4><p>Double l'argent gagné en combat.</p><small>Hélène, après les trois huiles</small></article>
+<article class="lot"><i data-objet="Eau Mystique"></i><h4>Eau Mystique</h4><p>Renforce les attaques Eau.</p><small>Gwen, à la fin de la quête d'Ewen</small></article>
+<article class="lot"><i data-objet="Charbon"></i><h4>Charbon</h4><p>Renforce les attaques Feu.</p><small>Mathilde, au Hameau de Silex</small></article>
+<article class="lot"><i data-objet="Rune Sort"></i><h4>Rune Sort</h4><p>Renforce les attaques Spectre.</p><small>Ida, la fossoyeuse du Hameau</small></article>
+<article class="lot"><i data-objet="Pierre Stase"></i><h4>Pierre Stase</h4><p>Empêche l'évolution.</p><small>Wilfried, le géologue, après la Salle des Orgues</small></article>
+</div></section>
+
+<section class="chap" id="aide" data-g="Débuter"><header class="ban court" style="--img:url(images/cine/relais.png)"><h2>Problèmes et réglages</h2><p>Sauvegardes, lancement et image.</p></header>
+<details class="sol"><summary>Où sont mes sauvegardes ?</summary><div><p>Dans le launcher, ouvre Options, puis « Ouvrir mes sauvegardes ». « Copier mes sauvegardes » en garde une copie datée. Une mise à jour n'y touche jamais.</p></div></details>
+<details class="sol"><summary>Le jeu ne démarre plus</summary><div><p>Dans Options, choisis « Réparer les fichiers du jeu ». Le launcher contrôle chaque fichier et retélécharge ceux qui sont abîmés.</p></div></details>
+<details class="sol"><summary>L'image est trop petite, ou saccade</summary><div><p>Change la taille de la fenêtre ou passe en plein écran dans Options. Si l'image saccade, essaie de désactiver la synchronisation verticale.</p></div></details>
+<details class="sol"><summary>Windows affiche un avertissement au premier lancement</summary><div><p>Le launcher n'a pas de certificat payant, donc Windows peut le signaler comme inconnu. Télécharge-le seulement depuis ce site.</p></div></details>
 </section>
 
-<section id="legendes"><h2>Les Légendes de Valdoré</h2>
-<p>Une vieille berceuse parle d'une montagne qui dort. Chacun des six lieux anciens de la région en garde un couplet. Tu peux les découvrir dans l'ordre que tu veux.</p>
-<div class="defile"><table><tr><th>Lieu</th><th>Où</th></tr>
-<tr><td>La Chapelle des Absents</td><td>Bourg-Brume, au nord-ouest</td></tr>
-<tr><td>Le Cercle des Rainettes</td><td>Route 1, dans la clairière fermée par de petits arbres</td></tr>
-<tr><td>La Tour des Murmures</td><td>Ville-Saule, au bord de la grande rue</td></tr>
-<tr><td>L'Arbre aux Noms</td><td>Route 2, derrière les petits arbres</td></tr>
-<tr><td>La Salle des Orgues</td><td>Grottes de Silex, au nord-est du lac noir</td></tr>
-<tr><td>Le Seuil des Géants</td><td>Hameau de Silex, tout au nord</td></tr></table></div>
-<details><summary>La Chapelle, la Tour et les pierres</summary><p>À la chapelle, allume un cierge avant de lire le registre. À la tour, monte jusqu'à la cloche et murmure quelque chose : aucune réponse n'est mauvaise. Au Cercle des Rainettes, il faut attendre la nuit.</p></details>
-<details><summary>La Salle des Orgues</summary><p>Touche les quatre cristaux, dans l'ordre que tu veux. La réponse vient d'ailleurs.</p></details>
-<details><summary>Le Seuil des Géants : l'ordre des feux</summary><p>Les stèles racontent dans quel ordre le géant s'est endormi. Pour le réveiller, allume les feux dans l'ordre inverse : l'Œil, la Voix, la Main, puis l'Oreille. Tu y gagnes aussi un Casque Brut.</p></details>
+<section class="chap" id="carte" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/cine/bourg.png)"><h2>La carte de Valdoré</h2><p>Dans le jeu, elle s'ouvre depuis ton sac.</p></header>
+<p>Les lieux jouables vont pour l'instant de Bourg-Brume au Hameau de Silex. Touche un numéro pour ouvrir son chapitre.</p>
+<div class="monde-carte" id="region"></div>
 </section>
 
-<section id="bourg"><h2>Bourg-Brume</h2>
-<p>Un port de pêche dans la brume. Dix-neuf bâtiments, tous ouverts.</p>
-<ul>
-<li><strong>Le phare</strong> d'Hélène, dont la lampe brûle depuis vingt ans.</li>
-<li><strong>La Chapelle des Absents</strong>, pour ceux que la mer n'a pas rendus.</li>
-<li><strong>L'Auberge du dernier bateau :</strong> une nuit soigne l'équipe. Nour, une voyageuse, échange une Pierre Soleil contre deux légendes.</li>
-<li><strong>Le chantier naval</strong> de Goulven et son bateau sans nom.</li>
-<li><strong>La maison des filets :</strong> Ronan échange deux Poké Balls contre une Filet Ball, et la ramendeuse achète les Perles 1 200 Pokédollars.</li>
-</ul></section>
+<section class="chap" id="bourg" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_port.png)"><h2>Bourg-Brume</h2><p>Un port de pêche dans la brume. Dix-neuf bâtiments, tous ouverts.</p></header>
+<div data-carte="bourg"></div>
+<h3>Les bâtiments</h3><div class="bats" data-bats="bourg"></div>
+</section>
 
-<section id="route1"><h2>Route 1 : le Sentier des Brumes</h2>
-<h3>Pokémon sauvages</h3><div class="defile"><table id="sauvages"></table></div>
-<h3 style="margin-top:28px">Dresseurs</h3><div class="defile"><table id="r1"></table></div>
+<section class="chap" id="route1" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_r1b.png)"><h2>Route 1 : le Sentier des Brumes</h2><p>Des ponts, des clairières et sept dresseurs.</p></header>
+<div data-carte="route1"></div>
 <p>Une randonneuse soigne ton équipe vers le milieu du sentier. Dans la clairière du relais, un agent Lumen te barre la route : arrive avec une équipe en forme.</p>
-<details><summary>Les objets cachés</summary><p>Une Potion, un Antidote et deux Poké Balls se trouvent au bord du sentier. Trois autres objets sont derrière des obstacles : une clairière fermée par deux petits arbres, un raccourci au sud et une alcôve derrière des rochers. Reviens avec Coupe, que t'apprend le jardinier de Ville-Saule, puis avec Éclate-Roc.</p></details>
+<h3>Pokémon sauvages</h3><div class="sauv" data-sauv="sauvages"></div>
+<h3>Dresseurs</h3><div class="dress" data-dress="route1"></div>
+<h3>Les objets cachés</h3>
+<details class="sol"><summary>Où chercher</summary><div><p>Une Potion, un Antidote et deux Poké Balls se trouvent au bord du sentier. Trois autres objets sont derrière des obstacles : une clairière fermée par deux petits arbres, un raccourci au sud et une alcôve derrière des rochers. Reviens avec Coupe, que t'apprend le jardinier de Ville-Saule, puis avec Éclate-Roc.</p><div data-tresors="route1"></div></div></details>
 </section>
 
-<section id="saule"><h2>Ville-Saule</h2>
-<p>La grande ville des saules et des jardins, avec son lac et sa tour. Dix-neuf bâtiments à visiter.</p>
+<section class="chap" id="saule" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_lac.png)"><h2>Ville-Saule</h2><p>La grande ville des saules et des jardins, avec son lac et sa tour.</p></header>
+<div data-carte="saule"></div>
+<h3>À savoir</h3>
 <ul>
-<li><strong>La Boutique</strong> vend des Super Potions et trois CT. <strong>La halle</strong> a trois étals : des Balls, des baies et des objets rares.</li>
-<li><strong>L'école :</strong> réponds juste à cinq questions sur les types pour gagner la Ceinture Pro.</li>
-<li><strong>La pension de Mamie Prune</strong> garde deux Pokémon, et parfois un Œuf t'attend au retour.</li>
-<li><strong>Le Juge Théobald</strong> change le surnom de tes Pokémon.</li>
-<li><strong>Le dojo :</strong> bats Sven et Milène, et Maître Goran ouvrira peut-être un œil. Son équipe va jusqu'au niveau 23. Il donne le Bandeau Muscle.</li>
-<li><strong>Le salon de thé</strong> de Camélia soigne ton équipe et lit l'avenir dans les feuilles.</li>
-<li><strong>Le collectionneur Eusèbe</strong> échange une pierre d'évolution contre une autre.</li>
 <li><strong>Rue du Marché</strong>, une marchande se plaint de vols. Tu peux aider le voleur, le raisonner ou le dénoncer : ton Honneur changera.</li>
 <li><strong>À l'est</strong>, la Route 2 s'ouvre après ton combat contre Noa, qui t'attend devant l'arène quand tu as le Badge Saule.</li>
 </ul>
-<h3 style="margin-top:28px">Dresseurs de la ville et du dojo</h3><div class="defile"><table id="villes"></table></div>
-<details><summary>Le musée : quel objet est faux ?</summary><p>Le cristal. Un vrai cristal de Silex est toujours tiède. Tu gagnes la Poudre Claire.</p></details>
-<details><summary>Les jumelles et leurs trois énigmes</summary><p>À droite, à gauche, puis sous l'oreiller. Tu gagnes un Super Bonbon.</p></details>
-<details><summary>L'ermite du puits</summary><p>Un trou. Il te donne trois Sombre Ball.</p></details>
-<details><summary>Violaine, la peintre</summary><p>Montre-lui un Pokémon du type demandé pour chacune de ses trois toiles. Elle paie chaque pose, et donne la Vive Griffe à la fin.</p></details>
-<details><summary>Ysolde, la tisserande</summary><p>Montre-lui un Pokémon de type Normal pour recevoir le Mouchoir Soie.</p></details></section>
-
-<section id="arene"><h2>L'arène de Lise : le Jardin des Quatre Sources</h2>
-<p>Type Plante. Sept dresseurs et trois énigmes avant la Championne. Le Feu, le Vol, la Glace, le Poison et l'Insecte sont efficaces contre la plupart de ses Pokémon.</p>
-<div class="defile"><table id="arene-t"></table></div>
-<details><summary>Énigme 1 : les vannes du labyrinthe</summary><p>Chaque vanne ferme les haies ouvertes de sa couleur et ouvre celles qui sont fermées. Avant de tourner une vanne, regarde quelle couleur te bloque. Le labyrinthe ne peut pas te piéger : il existe toujours une suite de vannes qui mène à la sortie.</p></details>
-<details><summary>Énigme 2 : le parterre des saisons</summary><p>Arrose dans cet ordre : la perce-neige blanche, la jonquille jaune, le coquelicot rouge, puis l'aster violet.</p></details>
-<details><summary>Énigme 3 : les neuf lys</summary><p>Toucher un lys le change, ainsi que ses voisins du haut, du bas, de gauche et de droite. Commence avec les neuf lys fermés : si tu en as déjà touché, fais sonner la cloche de la plaque. Touche ensuite les quatre coins et le centre, une seule fois chacun.</p></details>
-<h3 style="margin-top:24px">L'équipe de Lise</h3><div class="defile"><table id="lise"></table></div>
-<p>Elle endort, paralyse et draine. Garde de quoi soigner les statuts, et viens avec plusieurs Pokémon proches du niveau 18 : un seul ne suffira pas.</p>
-<p><strong>Récompenses :</strong> Badge Saule, plafond de niveau 24, CT86 Nœud Herbe et Graine Miracle.</p>
+<h3>Les bâtiments</h3><div class="bats" data-bats="saule"></div>
+<h3>Dresseurs de la ville et du dojo</h3><div class="dress" data-dress="villes"></div>
+<h3>Les petites énigmes</h3>
+<details class="sol"><summary>Le musée : quel objet est faux ?</summary><div><p>Le cristal. Un vrai cristal de Silex est toujours tiède.</p><p class="gain" data-objet="Poudre Claire">Poudre Claire</p></div></details>
+<details class="sol"><summary>Les jumelles et leurs trois énigmes</summary><div><p>À droite, à gauche, puis sous l'oreiller.</p><p class="gain" data-objet="Super Bonbon">Super Bonbon</p></div></details>
+<details class="sol"><summary>L'ermite du puits</summary><div><p>Un trou.</p><p class="gain" data-objet="Sombre Ball">3 Sombre Ball</p></div></details>
+<details class="sol"><summary>Violaine, la peintre</summary><div><p>Montre-lui un Pokémon du type demandé pour chacune de ses trois toiles. Elle paie chaque pose, et donne la Vive Griffe à la fin.</p><p class="gain" data-objet="Vive Griffe">Vive Griffe</p></div></details>
+<details class="sol"><summary>Ysolde, la tisserande</summary><div><p>Montre-lui un Pokémon de type Normal.</p><p class="gain" data-objet="Mouchoir Soie">Mouchoir Soie</p></div></details>
 </section>
 
-<section id="route2"><h2>Route 2 : la Forêt de la Saule</h2>
-<h3>Pokémon sauvages</h3><div class="defile"><table id="sauvages2"></table></div>
-<h3 style="margin-top:28px">Dresseurs</h3><div class="defile"><table id="r2"></table></div>
+<section class="chap" id="route2" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_r2a.png)"><h2>Route 2 : la Forêt de la Saule</h2><p>Une forêt d'automne, coupée en deux par un barrage.</p></header>
+<div data-carte="route2"></div>
 <p>Une herboriste propose une infusion qui soigne ton équipe. Au pont-barrage, un contremaître de Lumen te barre la route, puis Pia te défie juste après : soigne-toi avant de monter sur le pont.</p>
-<details><summary>Le lit de la rivière</summary><p>Un garde demande de l'aide pour un Poissirène échoué. Porte-le jusqu'à l'eau : ton Honneur augmente.</p></details>
+<h3>Pokémon sauvages</h3><div class="sauv" data-sauv="sauvages2"></div>
+<h3>Dresseurs</h3><div class="dress" data-dress="route2"></div>
+<h3>Secrets de la route</h3>
+<details class="sol"><summary>Le lit de la rivière</summary><div><p>Un garde demande de l'aide pour un Poissirène échoué. Porte-le jusqu'à l'eau : ton Honneur augmente.</p></div></details>
+<details class="sol"><summary>Les objets cachés</summary><div><div data-tresors="route2"></div></div></details>
 </section>
 
-<section id="grottes"><h2>Les Grottes de Silex</h2>
-<h3>Pokémon sauvages</h3><div class="defile"><table id="sauvages3"></table></div>
-<h3 style="margin-top:28px">Dresseurs</h3><div class="defile"><table id="r3"></table></div>
-<details><summary>Ouvrir la grille</summary><p>La grille de la grande salle est électrique. Coupe les deux générateurs pour l'ouvrir.</p></details>
-<details><summary>Le choix du dépôt</summary><p>Une employée de Lumen est blessée. La dénoncer ou la laisser partir augmente ton Honneur. L'aider à fuir avec les plans te coûte de l'Honneur, mais te rapporte beaucoup de Savoir et ouvre la galerie murée. Sans les plans, reviens plus tard avec Éclate-Roc.</p></details>
+<section class="chap" id="grottes" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_g2.png)"><h2>Les Grottes de Silex</h2><p>Une mine fermée depuis sept ans, et de la lumière tout au fond.</p></header>
+<div data-carte="grottes"></div>
+<h3>Pokémon sauvages</h3><div class="sauv" data-sauv="sauvages3" data-fond="gro"></div>
+<h3>Dresseurs</h3><div class="dress" data-dress="grottes"></div>
+<h3>Secrets de la mine</h3>
+<details class="sol"><summary>Ouvrir la grille</summary><div><p>La grille de la grande salle est électrique. Coupe les deux générateurs pour l'ouvrir : ils sont marqués en violet sur la carte.</p></div></details>
+<details class="sol"><summary>Le choix du dépôt</summary><div><p>Une employée de Lumen est blessée. La dénoncer ou la laisser partir augmente ton Honneur. L'aider à fuir avec les plans te coûte de l'Honneur, mais te rapporte beaucoup de Savoir et ouvre la galerie murée. Sans les plans, reviens plus tard avec Éclate-Roc.</p></div></details>
+<details class="sol"><summary>Les objets cachés</summary><div><div data-tresors="grottes"></div></div></details>
 </section>
 
-<section id="silex"><h2>Le Hameau de Silex</h2>
-<p>Un village de mineurs, au fond d'un cirque de pierre. Quatorze bâtiments à visiter.</p>
-<ul>
-<li><strong>La Boutique</strong> vend des Super Balls, des Rappels et trois CT.</li>
-<li><strong>Les Bains de la Braise</strong> soignent ton équipe et la rapprochent de toi, pour 250 Pokédollars.</li>
-<li><strong>La forge :</strong> Ulrich vend des Balls spéciales. Montre un Pokémon Feu à Tess, et elle te donne cinq Masse Ball.</li>
-<li><strong>La maison brûlée</strong> de Mathilde, qui a quelque chose à te confier.</li>
-<li><strong>Le dortoir :</strong> le mineur Gus marche en dormant. Réveille-le dehors, puis va voir Léon.</li>
-<li><strong>Le Seuil des Géants</strong>, une porte que personne n'a construite.</li>
-<li><strong>À l'est</strong>, la Route 3 est fermée par un éboulement. C'est la fin de la version actuelle.</li>
-</ul></section>
-
-<section id="arene2"><h2>L'arène de Bastien : la Vieille Carrière</h2>
-<p>Type Roche. Sept dresseurs et trois énigmes. L'Eau et la Plante sont efficaces contre presque toute son équipe.</p>
-<div class="defile"><table id="arene2-t"></table></div>
-<details><summary>Énigme 1 : les wagonnets</summary><p>Un wagonnet poussé roule jusqu'au bout de ses rails : il libère un passage et en bouche un autre. Aucun n'est coincé pour toujours. La sortie est au nord de la troisième chambre.</p></details>
-<details><summary>Énigme 2 : les gongs</summary><p>Frappe dans cet ordre : doré, vert, bleu, rouge, doré.</p></details>
-<details><summary>Énigme 3 : la balance</summary><p>Il faut un poids total de 17 : le grès, le granit et le basalte.</p></details>
-<h3 style="margin-top:24px">L'équipe de Bastien</h3><div class="defile"><table id="bastien"></table></div>
-<p><strong>Récompenses :</strong> Badge Silex, plafond de niveau 30, CT23 Anti-Air et Pierre Dure.</p>
+<section class="chap" id="silex" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/jour_forge.png)"><h2>Le Hameau de Silex</h2><p>Un village de mineurs, au fond d'un cirque de pierre.</p></header>
+<div data-carte="silex"></div>
+<p>À l'est, la Route 3 est fermée par un éboulement. C'est la fin de la version actuelle.</p>
+<h3>Les bâtiments</h3><div class="bats" data-bats="silex"></div>
 </section>
 
-<section id="nuit"><h2>La nuit sans lampe</h2>
-<p>Un soir, la lampe du phare s'éteint. La scène commence au Hameau de Silex quand tu as le Badge Silex et que « La neuvième lampe » est terminée. Arrive avec une équipe en forme : deux combats t'attendent, jusqu'au niveau 29.</p>
-<details><summary>Lou ou la machine ?</summary><p>Les deux choix mènent au phare. Mais ils ne sauvent pas les mêmes gens, et la fin de la quête « Le bateau d'Ewen » compte aussi.</p></details>
-</section>
-
-<section id="peche"><h2>Pêche</h2>
+<section class="chap" id="peche" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_plage.png)"><h2>Pêche</h2><p>Une canne, de la patience et beaucoup de Magicarpe.</p></header>
 <p>Yann te donne la Canne d'Ewen pendant la quête « Le bateau d'Ewen ». Place-toi face à l'eau, puis utilise-la depuis ton sac. Tu peux pêcher par-dessus la berge.</p>
-<div class="defile"><table id="peche-t"></table></div></section>
+<div id="peche-t"></div></section>
 
-<section id="objets"><h2>Objets utiles</h2>
-<div class="defile"><table><tr><th>Objet</th><th>Ce qu'il fait</th><th>Qui le donne</th></tr>
-<tr><td>Multi Exp</td><td>Toute l'équipe gagne de l'expérience</td><td>La Professeure Tanneur, avec 10 espèces attrapées</td></tr>
-<tr><td>Œuf Chance</td><td>Le Pokémon qui le tient gagne plus d'expérience</td><td>La Professeure Tanneur, avec 25 espèces</td></tr>
-<tr><td>Pièce Rune</td><td>Double l'argent gagné en combat</td><td>Hélène, après les trois huiles</td></tr>
-<tr><td>Eau Mystique</td><td>Renforce les attaques Eau</td><td>Gwen, à la fin de la quête d'Ewen</td></tr>
-<tr><td>Charbon</td><td>Renforce les attaques Feu</td><td>Mathilde, au Hameau de Silex</td></tr>
-<tr><td>Rune Sort</td><td>Renforce les attaques Spectre</td><td>Ida, la fossoyeuse du Hameau</td></tr>
-<tr><td>Pierre Stase</td><td>Empêche l'évolution</td><td>Wilfried, le géologue, après la Salle des Orgues</td></tr></table></div></section>
+<section class="chap" id="arene" data-g="Arènes"><header class="ban" style="--img:url(images/vues/a_lise.png)"><h2>L'arène de Lise</h2><p>Le Jardin des Quatre Sources, à Ville-Saule. Type Plante.</p></header>
+<p>Sept dresseurs et trois énigmes avant la Championne. Le Feu, le Vol, la Glace, le Poison et l'Insecte sont efficaces contre la plupart de ses Pokémon.</p>
+<div data-champ="lise"></div>
+<ul class="gains"><li><span data-badge="saule"></span>Badge Saule</li><li>Plafond de niveau 24</li><li data-objet="CT86">CT86 Nœud Herbe</li><li data-objet="Graine Miracle">Graine Miracle</li></ul>
+<h3>Les trois énigmes</h3>
+<article class="enigme"><img src="images/vues/a_haies.png" alt="Un labyrinthe de haies"><div><h4>Les vannes du labyrinthe</h4><p>Chaque vanne ferme les haies ouvertes de sa couleur et ouvre celles qui sont fermées.</p><details class="sol"><summary>Un conseil</summary><div><p>Avant de tourner une vanne, regarde quelle couleur te bloque. Le labyrinthe ne peut pas te piéger : il existe toujours une suite de vannes qui mène à la sortie.</p></div></details></div></article>
+<article class="enigme"><img src="images/vues/a_saisons.png" alt="Quatre parterres de fleurs"><div><h4>Le parterre des saisons</h4><p>Quatre fleurs à arroser dans le bon ordre.</p><details class="sol"><summary>La solution</summary><div><ol class="ordre"><li><i style="--c:#f4f6fa"></i>Perce-neige blanche</li><li><i style="--c:#f2c832"></i>Jonquille jaune</li><li><i style="--c:#d8392f"></i>Coquelicot rouge</li><li><i style="--c:#8a5cc8"></i>Aster violet</li></ol></div></details></div></article>
+<article class="enigme"><img src="images/vues/a_lys.png" alt="Neuf lys dans un carré de dalles"><div><h4>Les neuf lys</h4><p>Toucher un lys le change, ainsi que ses voisins du haut, du bas, de gauche et de droite. Il faut les ouvrir tous.</p><details class="sol"><summary>La solution</summary><div><p>Commence avec les neuf lys fermés : si tu en as déjà touché, fais sonner la cloche de la plaque. Touche ensuite les quatre coins et le centre, une seule fois chacun.</p><div class="grille" id="lys" role="img" aria-label="Les lys à toucher : les quatre coins et le centre"></div></div></details></div></article>
+<div class="deux"><div><h3>Les sept dresseurs</h3><div class="dress" data-dress="arene"></div></div><div><h3>Le plan</h3><div data-carte="arene1" class="haute"></div></div></div>
+</section>
 
-<section id="cs"><h2>Capacités secrètes</h2>
-<p>Pour franchir un obstacle, il suffit qu'un Pokémon de ton équipe connaisse la capacité. Aucun badge n'est demandé. Un obstacle franchi le reste.</p>
-<div class="defile"><table><tr><th>Capacité</th><th>Obstacle</th><th>Où la trouver</th></tr>
-<tr><td>Coupe</td><td>Petits arbres</td><td>CS01, donnée par le jardinier de Ville-Saule</td></tr>
-<tr><td>Éclate-Roc</td><td>Rochers fissurés</td><td>CS06, donnée par le mineur Albin, au Hameau de Silex</td></tr>
-<tr><td>Force</td><td>Gros rochers</td><td>À venir</td></tr>
-<tr><td>Surf</td><td>Eau</td><td>À venir</td></tr>
-<tr><td>Vol</td><td>Voyage entre les villes</td><td>À venir</td></tr>
-<tr><td>Cascade</td><td>Chutes d'eau</td><td>À venir</td></tr>
-<tr><td>Plongée</td><td>Fonds marins</td><td>À venir</td></tr></table></div></section>
+<section class="chap" id="arene2" data-g="Arènes"><header class="ban" style="--img:url(images/vues/a_bastien.png)"><h2>L'arène de Bastien</h2><p>La Vieille Carrière, au Hameau de Silex. Type Roche.</p></header>
+<p>Sept dresseurs et trois énigmes. L'Eau et la Plante sont efficaces contre presque toute son équipe.</p>
+<div data-champ="bastien"></div>
+<ul class="gains"><li><span data-badge="silex"></span>Badge Silex</li><li>Plafond de niveau 30</li><li data-objet="CT23">CT23 Anti-Air</li><li data-objet="Pierre Dure">Pierre Dure</li></ul>
+<h3>Les trois énigmes</h3>
+<article class="enigme"><img src="images/vues/a_wagons.png" alt="Des wagonnets sur leurs rails"><div><h4>Les wagonnets</h4><p>Un wagonnet poussé roule jusqu'au bout de ses rails : il libère un passage et en bouche un autre.</p><details class="sol"><summary>Un conseil</summary><div><p>Aucun wagonnet n'est coincé pour toujours. La sortie est au nord de la troisième chambre.</p></div></details></div></article>
+<article class="enigme"><img src="images/vues/a_gongs.png" alt="Quatre gongs de couleur"><div><h4>Les gongs</h4><p>Quatre gongs, cinq coups.</p><details class="sol"><summary>La solution</summary><div><ol class="ordre"><li><i style="--c:#e0a92c"></i>Doré</li><li><i style="--c:#4a9c4c"></i>Vert</li><li><i style="--c:#3f76d8"></i>Bleu</li><li><i style="--c:#c8372f"></i>Rouge</li><li><i style="--c:#e0a92c"></i>Doré</li></ol></div></details></div></article>
+<article class="enigme"><img src="images/vues/a_balance.png" alt="Une balance entourée de cinq pierres"><div><h4>La balance</h4><p>Cinq pierres, et un poids total de 17 à atteindre.</p><details class="sol"><summary>La solution</summary><div><p>Pose le grès, le granit et le basalte : 2 + 6 + 9 = 17.</p><ol class="ordre p"><li><i style="--c:#d8b070"></i>Grès : 2</li><li><i style="--c:#b9a7a5"></i>Granit : 6</li><li><i style="--c:#4c5060"></i>Basalte : 9</li></ol></div></details></div></article>
+<div class="deux"><div><h3>Les sept dresseurs</h3><div class="dress" data-dress="arene2"></div></div><div><h3>Le plan</h3><div data-carte="arene2" class="haute"></div></div></div>
+</section>
 
-<section id="ct"><h2>Capacités techniques</h2>
-<div class="defile"><table id="ct-t"></table></div></section>
+<section class="chap" id="legendes" data-g="Histoire et secrets"><header class="ban" style="--img:url(images/cine/resonants.png)"><h2>Les Légendes de Valdoré</h2><p>Une vieille berceuse parle d'une montagne qui dort.</p></header>
+<p>Chacun des six lieux anciens de la région garde un couplet de la berceuse. Tu peux les découvrir dans l'ordre que tu veux.</p>
+<div class="legs">
+<article class="leg"><div class="vig"><img src="images/vues/n_chapelle.png" alt="La chapelle, la nuit"></div><h4>La Chapelle des Absents</h4><p>Bourg-Brume, au nord-ouest</p></article>
+<article class="leg"><div class="vig" data-lieu="route1,28,12"></div><h4>Le Cercle des Rainettes</h4><p>Route 1, dans la clairière fermée par de petits arbres</p></article>
+<article class="leg"><div class="vig"><img src="images/vues/n_tour.png" alt="La tour, la nuit"></div><h4>La Tour des Murmures</h4><p>Ville-Saule, au bord de la grande rue</p></article>
+<article class="leg"><div class="vig" data-lieu="route2,36,15"></div><h4>L'Arbre aux Noms</h4><p>Route 2, derrière les petits arbres</p></article>
+<article class="leg"><div class="vig" data-lieu="grottes,60,8"></div><h4>La Salle des Orgues</h4><p>Grottes de Silex, au nord-est du lac noir</p></article>
+<article class="leg"><div class="vig"><img src="images/vues/n_silex.png" alt="Le Seuil des Géants, la nuit"></div><h4>Le Seuil des Géants</h4><p>Hameau de Silex, tout au nord</p></article>
+</div>
+<h3>Les solutions</h3>
+<details class="sol"><summary>La Chapelle, la Tour et les pierres</summary><div><p>À la chapelle, allume un cierge avant de lire le registre. À la tour, monte jusqu'à la cloche et murmure quelque chose : aucune réponse n'est mauvaise. Au Cercle des Rainettes, il faut attendre la nuit.</p></div></details>
+<details class="sol"><summary>La Salle des Orgues</summary><div><p>Touche les quatre cristaux, dans l'ordre que tu veux. La réponse vient d'ailleurs.</p></div></details>
+<details class="sol"><summary>Le Seuil des Géants : l'ordre des feux</summary><div><p>Les stèles racontent dans quel ordre le géant s'est endormi. Pour le réveiller, allume les feux dans l'ordre inverse :</p><ol class="ordre"><li><i style="--c:#ef7a2a"></i>L'Œil</li><li><i style="--c:#ef7a2a"></i>La Voix</li><li><i style="--c:#ef7a2a"></i>La Main</li><li><i style="--c:#ef7a2a"></i>L'Oreille</li></ol><p class="gain" data-objet="Casque Brut">Casque Brut</p></div></details>
+</section>
 
-<section id="dex"><h2>Pokédex par région</h2>
-<p>Les espèces attribuées à chaque région. Pour l'instant, on ne rencontre à l'état sauvage que celles de la Route 1, de la Route 2, des Grottes de Silex et de la pêche.</p>
+<section class="chap" id="nuit" data-g="Histoire et secrets"><header class="ban" style="--img:url(images/vues/n_phare.png)"><h2>La nuit sans lampe</h2><p>Un soir, la lampe du phare s'éteint.</p></header>
+<div class="texte2"><div><p>La scène commence au Hameau de Silex quand tu as le Badge Silex et que « La neuvième lampe » est terminée.</p><p>Arrive avec une équipe en forme : deux combats t'attendent, jusqu'au niveau 29.</p>
+<details class="sol"><summary>Lou ou la machine ?</summary><div><p>Les deux choix mènent au phare. Mais ils ne sauvent pas les mêmes gens, et la fin de la quête « Le bateau d'Ewen » compte aussi.</p></div></details></div><div class="cadre"><img src="images/vues/n_jetee.png" alt="La jetée de Bourg-Brume, la nuit"></div></div>
+</section>
+
+<section class="chap" id="dex" data-g="Listes"><header class="ban court" style="--img:url(images/vues/v_r1c.png)"><h2>Pokédex par région</h2><p>Les espèces attribuées à chaque région.</p></header>
+<p>Les espèces entourées de vert se rencontrent déjà dans la nature ou à la pêche.</p>
 <div class="filtre"><label>Région <select id="d-region"></select></label><label>Type <select id="d-type"></select></label><label>Nom <input id="d-nom" type="search" placeholder="Écris un nom"></label></div>
 <p class="note" id="d-nb" aria-live="polite"></p><ul class="dex" id="d-liste"></ul></section>
 
-<section id="aide"><h2>Problèmes et réglages</h2>
-<details><summary>Où sont mes sauvegardes ?</summary><p>Dans le launcher, ouvre Options, puis « Ouvrir mes sauvegardes ». « Copier mes sauvegardes » en garde une copie datée. Une mise à jour n'y touche jamais.</p></details>
-<details><summary>Le jeu ne démarre plus</summary><p>Dans Options, choisis « Réparer les fichiers du jeu ». Le launcher contrôle chaque fichier et retélécharge ceux qui sont abîmés.</p></details>
-<details><summary>L'image est trop petite, ou saccade</summary><p>Change la taille de la fenêtre ou passe en plein écran dans Options. Si l'image saccade, essaie de désactiver la synchronisation verticale.</p></details>
-<details><summary>Windows affiche un avertissement au premier lancement</summary><p>Le launcher n'a pas de certificat payant, donc Windows peut le signaler comme inconnu. Télécharge-le seulement depuis ce site.</p></details>
+<section class="chap" id="ct" data-g="Listes"><header class="ban court" style="--img:url(images/vues/c_surf.png)"><h2>Capacités techniques</h2><p>Les CT déjà dans le jeu, et où les trouver.</p></header>
+<div class="lots" id="ct-t"></div></section>
+
+<section class="chap" id="cs" data-g="Listes"><header class="ban court" style="--img:url(images/vues/v_r2c.png)"><h2>Capacités secrètes</h2><p>Pour ouvrir les passages fermés.</p></header>
+<p>Pour franchir un obstacle, il suffit qu'un Pokémon de ton équipe connaisse la capacité. Aucun badge n'est demandé. Un obstacle franchi le reste.</p>
+<div class="quetes">
+<article class="quete obs"><img src="images/obstacles/coupe.png" alt=""><div><h4>Coupe</h4><p>Pour les petits arbres.</p><p class="gain" data-objet="CS01">CS01, donnée par le jardinier de Ville-Saule</p></div></article>
+<article class="quete obs"><img src="images/obstacles/roc.png" alt=""><div><h4>Éclate-Roc</h4><p>Pour les rochers fissurés.</p><p class="gain" data-objet="CS06">CS06, donnée par le mineur Albin, au Hameau de Silex</p></div></article>
+</div>
+<h3>À venir</h3>
+<div class="tab"><table><tr><th>Capacité</th><th>Obstacle</th></tr><tr><td>Force</td><td>Gros rochers</td></tr><tr><td>Surf</td><td>Eau</td></tr><tr><td>Vol</td><td>Voyage entre les villes</td></tr><tr><td>Cascade</td><td>Chutes d'eau</td></tr><tr><td>Plongée</td><td>Fonds marins</td></tr></table></div>
 </section>
-</article></div>
-</section></main>
-<script src="donnees.js"></script><script src="notes.js"></script><script src="site.js"></script><script src="wiki.js"></script>
+</div></div>
+</main>
+<script src="donnees.js"></script><script src="lieux.js"></script><script src="marche.js"></script><script src="notes.js"></script><script src="site.js"></script><script src="wiki.js"></script>
 </body></html>

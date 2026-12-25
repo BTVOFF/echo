@@ -1,23 +1,34 @@
-// Menu et pied de page communs, version et notes (notes.js est écrit par publier.ps1)
-const PAGES = [["index.html", "Le jeu"], ["personnages.html", "Personnages"], ["wiki.html", "Wiki"], ["notes.html", "Notes de mise à jour"]];
-const ici = document.body.dataset.page;
-document.body.insertAdjacentHTML("afterbegin", `<nav aria-label="Menu principal"><span class="marque">ÉCHO</span>${PAGES.map(([u, t]) => `<a href="${u}"${u === ici ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`);
-document.querySelector("main").insertAdjacentHTML("afterend", `<footer><p><strong>Créé par BTV.</strong> Écho est un jeu de fans gratuit et non officiel. Il n'est ni approuvé ni soutenu par Nintendo, Game Freak, Creatures ou The Pokémon Company, à qui appartient la marque Pokémon.</p><p>Moteur : PSDK et Pokémon Studio, par Pokémon Workshop. Les auteurs des ressources graphiques sont cités dans les crédits du jeu.</p></footer>`);
+// Menu, pied de page et petits dessins communs à toutes les pages (notes.js est écrit par publier.ps1)
+const PAGES = [["index.html", "Le jeu"], ["personnages.html", "Personnages"], ["wiki.html", "Wiki"], ["notes.html", "Mises à jour"]];
+const LOCAL = location.protocol === "file:" && !location.search.includes("web"); // ouvert depuis le launcher : le jeu est déjà installé
 const echappe = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const v = document.getElementById("version");
-if (v && typeof VERSION !== "undefined") v.textContent = "Version " + VERSION + ", gratuite";
-// Ouvert depuis le dossier du launcher, le jeu est déjà installé
-if (location.protocol === "file:") document.getElementById("telecharger")?.remove();
+const COULEURS = { Normal: "#8e8a74", Feu: "#d9592a", Eau: "#3f76d8", Plante: "#4c9a3c", "Électrik": "#c79a0a", Glace: "#4ba7a9", Combat: "#ab3528", Poison: "#93439a", Sol: "#b08a3c", Vol: "#7b75cf", Psy: "#d94e79", Insecte: "#829118", Roche: "#968432", Spectre: "#6a5590", Dragon: "#5a3fd0", "Ténèbres": "#5e4a3d", Acier: "#7a7a9c", "Fée": "#cc6c9c" };
+const type = t => `<span class="type" style="background:${COULEURS[t] || "#777"}">${t}</span>`;
+const icone = (n, grand) => { const c = grand ? 64 : 32; return `<span class="ic${grand ? " g" : ""}" style="background-position:${-((n - 1) % 32) * c}px ${-Math.floor((n - 1) / 32) * c}px"></span>`; };
+const marcheur = nom => { const k = typeof MARCHE === "undefined" ? -1 : MARCHE.indexOf(nom); return k < 0 ? "" : `<span class="marcheur" style="background-position-y:${-64 * k}px"></span>`; };
+// Les badges, dessinés pour Valdoré
+const BADGES = {
+  saule: `<svg viewBox="0 0 44 44" role="img" aria-label="Badge Saule"><circle cx="22" cy="22" r="20" fill="#dca23a" stroke="#6b430b" stroke-width="2"/><circle cx="22" cy="22" r="15" fill="#fff3c9"/><path d="M12 31C10 18 19 9 34 10 34 25 26 34 12 31Z" fill="#3f9a4b" stroke="#1f5b2b" stroke-width="2"/><path d="M12 32C17 24 23 18 30 14M18 25l-1-6M22 20l0-5M20 24l6 1M25 19l5 1" fill="none" stroke="#d6f3c4" stroke-width="1.6"/></svg>`,
+  silex: `<svg viewBox="0 0 44 44" role="img" aria-label="Badge Silex"><path d="M22 2 40 13V31L22 42 4 31V13Z" fill="#8d8f98" stroke="#33353d" stroke-width="2"/><path d="M22 7 35 15V29L22 37 9 29V15Z" fill="#d7d9df"/><path d="M22 9 29 19 25 34H19L15 19Z" fill="#46c2bd" stroke="#176764" stroke-width="2"/><path d="M22 9V34M15 19H29" stroke="#c9fbf4" stroke-width="1.6"/></svg>`
+};
+
+const ici = document.body.dataset.page;
+document.body.insertAdjacentHTML("afterbegin", `<nav class="menu" aria-label="Menu principal"><a class="marque" href="index.html" aria-label="Écho, accueil">ÉCHO</a>${PAGES.map(([u, t]) => `<a class="l" href="${u}"${u === ici ? ' aria-current="page"' : ""}>${t}</a>`).join("")}${LOCAL ? "" : `<a class="bouton petit pousse" href="Echo.exe">Télécharger</a>`}</nav>`);
+document.querySelector("main").insertAdjacentHTML("afterend", `<footer><div class="foule" aria-hidden="true">${["odile", "yann", "heros_m", "noa_m", "timeo", "lise", "goran", "helene", "heros_f", "bastien", "mineuse", "prune", "tanneur", "pecheur", "camelia", "ulrich", "lou", "conteuse", "marin", "gwen"].map(marcheur).join("")}</div>
+<p><strong>Créé par BTV</strong></p><p>Écho est un jeu de fans gratuit et non officiel, en cours de développement. Il n'est ni approuvé ni soutenu par Nintendo, Game Freak, Creatures ou The Pokémon Company, à qui appartient la marque Pokémon.</p><p>Moteur : PSDK et Pokémon Studio, par Pokémon Workshop. Les auteurs des ressources graphiques sont cités dans les crédits du jeu.</p></footer>`);
+if (typeof VERSION !== "undefined") document.querySelectorAll(".version").forEach(e => { e.textContent = VERSION; });
+if (LOCAL) document.querySelectorAll(".telecharger").forEach(e => e.remove());
+
 const n = document.getElementById("notes");
 if (n && typeof NOTES !== "undefined") {
-  let liste = false, h = "";
-  for (const l of NOTES.split(/\r?\n/)) {
-    const puce = l.startsWith("- ");
-    if (puce !== liste) { h += puce ? "<ul>" : "</ul>"; liste = puce; }
-    if (puce) h += `<li>${echappe(l.slice(2))}</li>`;
+  let liste = false, ouvert = false, h = "";
+  const puces = p => { if (p !== liste) { h += p ? "<ul>" : "</ul>"; liste = p; } };
+  for (const l of NOTES.replace(/ ([:;?!»])/g, "\u00a0$1").split(/\r?\n/)) {
+    puces(l.startsWith("- "));
+    if (liste) h += `<li>${echappe(l.slice(2))}</li>`;
     else if (l.startsWith("## ")) h += `<h3>${echappe(l.slice(3))}</h3>`;
-    else if (l.startsWith("# ")) h += `<h2 style="margin-top:44px">${echappe(l.slice(2))}</h2>`;
+    else if (l.startsWith("# ")) { h += `${ouvert ? "</div></article>" : ""}<article class="fen"><h2 class="t">${echappe(l.slice(2))}</h2><div class="c">`; ouvert = true; }
     else if (l.trim()) h += `<p>${echappe(l)}</p>`;
   }
-  n.innerHTML = h + (liste ? "</ul>" : "");
+  puces(false); n.innerHTML = h + (ouvert ? "</div></article>" : "");
 }

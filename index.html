@@ -3,50 +3,134 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Écho : La Saga des Cinq Piliers</title>
-<meta name="description" content="Un jeu de rôle gratuit créé par BTV. Il y a vingt ans, le plus grand dresseur d'Aster a gravi le Mont Écho. Depuis, la montagne parle.">
+<meta name="description" content="Un jeu de fans gratuit créé par BTV, en cours de développement. Il y a vingt ans, le plus grand dresseur d'Aster a gravi le Mont Écho. Depuis, la montagne parle.">
+<meta property="og:title" content="Écho : La Saga des Cinq Piliers"><meta property="og:type" content="website"><meta property="og:url" content="https://btvoff.github.io/echo/">
+<meta property="og:description" content="Il y a vingt ans, le plus grand dresseur d'Aster a gravi le Mont Écho. Depuis, la montagne parle. Jeu de fans gratuit, en cours de développement, jouable jusqu'au deuxième badge.">
+<meta property="og:image" content="https://btvoff.github.io/echo/images/partage.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#b22a2f">
 <link rel="icon" href="images/icone.png"><link rel="stylesheet" href="style.css">
 </head>
 <body data-page="index.html">
 <main>
-<section class="accueil"><div>
-  <h1 style="margin:0"><img src="images/logo.png" alt="Écho : La Saga des Cinq Piliers"></h1>
-  <p>Il y a vingt ans, le plus grand dresseur d'Aster a gravi le Mont Écho. On ne l'a jamais revu.<br>Depuis, la montagne parle.</p>
-  <a class="bouton" id="telecharger" href="Echo.exe">Télécharger pour Windows</a> <a class="bouton second" href="wiki.html">Ouvrir le wiki</a>
-  <p style="font-size:16px" id="version"></p>
-</div></section>
-
-<section id="histoire">
-  <h2>L'histoire</h2>
-  <p>Tu as onze ans et tu vis à Bourg-Brume, un village de pêcheurs au pied des falaises de Valdoré. Le matin de ton départ, au bout de la jetée, une voix te parvient depuis la montagne. Personne d'autre ne l'entend. Personne, sauf Noa.</p>
-  <p>Cette voix ressemble à celle d'<strong>Aurèle Vasseur</strong>, un enfant du village devenu Champion à douze ans. Une nuit de l'an 1000, le sommet du Mont Écho s'est illuminé pendant une seconde. Aurèle avait disparu. Pas de corps, pas de témoin.</p>
-  <p>Sans son Champion, la Ligue de Valdoré s'est effondrée. Le <strong>Consortium Lumen</strong>, une compagnie d'énergie, a racheté les mines, les terrains et les arènes. Il installe aujourd'hui de drôles de relais dans les hautes herbes, tout près des endroits où la voix se fait entendre.</p>
-  <p>Ton voyage commence sur le Sentier des Brumes. Il te mènera, au fil des années, dans les cinq régions du monde d'Aster.</p>
-</section>
-
-<section id="monde">
-  <h2>Cinq régions, cinq Piliers</h2>
-  <p>Il y a des millénaires, un peuple appelé les Résonants savait faire chanter le lien entre les humains et les Pokémon. Il a laissé un Pilier dans chaque région, et un Gardien pour le veiller. Sur chaque Pilier, un sixième nom a été effacé.</p>
-  <p><img src="images/carte.png" alt="Carte de Valdoré" style="width:100%;max-width:640px;height:auto;margin:6px 0 18px;image-rendering:pixelated"></p>
-<div class="regions">
-    <div><h3>Valdoré</h3><p>Côtes de brume, falaises et montagnes. Le Pilier de l'Écho. <strong>Tu vis ici à 11 ans.</strong> Région en cours de création : l'aventure est jouable jusqu'au deuxième badge.</p></div>
-    <div><h3>Nordhal</h3><p>Fjords, aurores et volcans sous la glace. Le Pilier du Silence est figé depuis des années, et plus aucun écho n'en sort.</p></div>
-    <div><h3>Sablesol</h3><p>Canyons, oasis et cités en ruine. Le Pilier de la Mémoire garde le récit des Résonants, si l'on sait le lire.</p></div>
-    <div><h3>Kaïrane</h3><p>Un archipel de volcans, de récifs et de tempêtes. Le Pilier du Souffle.</p></div>
-    <div><h3>Néo-Halcyon</h3><p>Une ville grande comme un continent, siège de Lumen Global. Le Pilier de l'Origine.</p></div>
+<section class="accueil">
+  <div class="decor" aria-hidden="true"><img src="images/background.png" alt=""><div class="onde"></div><div class="onde"></div><div class="lueur"></div><div class="brume"></div></div>
+  <div class="avant">
+    <h1><img class="lisse" src="images/logo.png" alt="Écho : La Saga des Cinq Piliers" width="1200" height="620"></h1>
+    <p class="btv">Créé par BTV</p>
+    <p>Il y a vingt ans, le plus grand dresseur d'Aster a gravi le Mont Écho. On ne l'a jamais revu. Depuis, la montagne parle.</p>
+    <div class="actions"><a class="bouton telecharger" id="telecharger" href="Echo.exe">Télécharger pour Windows</a><a class="bouton bleu" href="wiki.html">Ouvrir le wiki</a></div>
+    <span class="etat">Jeu en cours de développement. Version <span class="version">0.8</span>, jouable jusqu'au 2e badge</span>
   </div>
-  <p class="note">Les quatre dernières régions sont prévues. Elles arriveront par mises à jour.</p>
 </section>
 
-<section id="jeu">
-  <h2>Ce qui t'attend</h2>
-  <h3>Un héros qui grandit</h3><p>Cinq origines au choix. Elles changent les dialogues, ta chambre et ce que les gens savent de toi.</p>
-  <h3>Des choix qui restent</h3><p>Gloire, Savoir, Honneur : ta réputation se construit sur trois axes. Arracher un câble, prendre des notes ou ne rien faire n'a pas le même prix.</p>
-  <h3>Des lieux qui se souviennent</h3><p>Une chapelle pour les disparus, une tour où l'on murmure, une porte que personne n'a construite. Six légendes attendent que quelqu'un les écoute.</p>
-  <h3>Des habitants qui comptent sur toi</h3><p>Douze quêtes, des secrets de village, un peu d'humour et des choix dont on te reparlera.</p>
-  <h3>Des combats qui résistent</h3><p>Les Champions changent de Pokémon, se soignent et visent tes faiblesses. Un plafond de niveau suit tes badges : c'est l'équipe qui compte, pas les heures passées dans l'herbe.</p>
-  <h3>Un Pokédex par région</h3><p>Chaque région a ses propres espèces. Tes Pokémon et tes objets ne passent la frontière qu'après ta victoire à la Ligue de la région.</p>
-  <h3>Ton premier Pokémon à tes côtés</h3><p>Il te suit partout, dans les rues comme sur les sentiers.</p>
+<section class="recit" id="histoire" aria-label="L'histoire">
+  <div class="scene" aria-hidden="true">
+    <img src="images/cine/resonants.png" alt="" class="vu"><img src="images/cine/enfance.png" alt=""><img src="images/cine/aurele.png" alt=""><img src="images/cine/ascension.png" alt=""><img src="images/cine/eclair.png" alt=""><img src="images/cine/lumen.png" alt=""><img src="images/cine/relais.png" alt=""><img src="images/cine/lampe.png" alt=""><img src="images/cine/voix.png" alt="">
+  </div>
+  <div class="pas">
+    <div><div class="dial"><p>Il y a des millénaires, un peuple appelé les Résonants savait faire chanter le lien entre les humains et les Pokémon.</p><p>Il a laissé un Pilier dans chacune des cinq régions d'Aster, et un Gardien pour le veiller.</p></div></div>
+    <div><div class="dial"><p>À Bourg-Brume, un village de pêcheurs, un garçon grandit au pied du phare. Il parle peu.</p><p>Hélène, sa mère, dit qu'il ne parle pas parce qu'il écoute.</p></div></div>
+    <div><div class="dial"><p>Il s'appelle Aurèle Vasseur. À douze ans, il devient Champion de Valdoré.</p><p>L'année suivante, il laisse son titre sans un mot.</p></div></div>
+    <div><div class="dial"><p>Une nuit de l'an 1000, il gravit le Mont Écho.</p></div></div>
+    <div><div class="dial"><p>Le sommet s'illumine pendant une seconde.</p><p>Puis plus rien. Pas de corps, pas de témoin.</p></div></div>
+    <div><div class="dial"><p>Sans son Champion, la Ligue s'effondre.</p><p>Le Consortium Lumen, une compagnie d'énergie, rachète les mines, les terrains et les arènes.</p></div></div>
+    <div><div class="dial"><p>Aujourd'hui, il installe de drôles de relais dans les hautes herbes, tout près des endroits où une voix se fait entendre.</p></div></div>
+    <div><div class="dial"><p>Au phare, Hélène laisse la lampe allumée, pour qu'il retrouve le chemin.</p><p>Toutes les nuits, depuis vingt ans.</p></div></div>
+    <div><div class="dial"><p>An 1020. Tu as onze ans. Le matin de ton départ, au bout de la jetée, une voix te parvient depuis la montagne.</p><p>Personne d'autre ne l'entend. Personne, sauf Noa, ton rival.</p></div></div>
+  </div>
+  <div class="bord vagues"></div>
+</section>
+
+<section class="bande" id="valdore">
+  <h2>Valdoré, ta région</h2>
+  <p class="intro">Des côtes de brume, des forêts d'automne, des mines abandonnées et une montagne qui résonne. Choisis un lieu sur la carte.</p>
+  <div class="region">
+    <div><div class="plan"><img src="images/cartes/valdore.png" alt="Carte de Valdoré, de Bourg-Brume au bord de la mer jusqu'à la Cité de la Ligue, tout au nord" width="256" height="168"><div id="reperes"></div></div>
+    <div class="puces" id="puces"></div></div>
+    <article class="fen fiche" id="fiche" aria-live="polite"></article>
+  </div>
+  <div class="bord sapins"></div>
+</section>
+
+<section class="bande bleue" id="lieux">
+  <h2>On peut entrer partout</h2>
+  <p class="intro">Dix-neuf bâtiments à Bourg-Brume, dix-neuf à Ville-Saule, quatorze au Hameau de Silex. Tous s'ouvrent, et chacun a son décor, ses habitants et ses secrets.</p>
+  <div class="mosa" id="mosaique"></div>
+  <div class="bord toits"></div>
+</section>
+
+<section class="bande" id="nuit">
+  <div class="duo">
+    <div><h2>Quand la nuit tombe sur Valdoré</h2>
+    <p class="intro">Les fenêtres s'allument, les lampadaires aussi. Six légendes dorment dans la région, et l'une d'elles ne se montre qu'à la nuit tombée. Fais glisser l'image pour passer du jour à la nuit.</p>
+    <div class="puces" id="jn-choix"></div></div>
+    <div class="jn" id="jn"><img src="images/vues/jour_forge.png" alt="La forge du Hameau de Silex, le jour"><img src="images/vues/nuit_forge.png" alt="La même forge, la nuit, fenêtres allumées"><label class="cache" for="jn-r">Passer du jour à la nuit</label><input id="jn-r" type="range" min="0" max="100" value="50"></div>
+  </div>
+  <div class="bord foret"></div>
+</section>
+
+<section class="bande verte" id="jeu">
+  <h2>Des combats qui résistent</h2>
+  <p class="intro">Les Champions changent de Pokémon, se soignent et visent tes faiblesses. Un plafond de niveau suit tes badges : c'est l'équipe qui compte, pas les heures passées dans l'herbe.</p>
+  <div class="arene">
+    <figure class="ecran"><div class="cadre"><img id="combat" src="images/vues/c_flammes.png" alt="Lance-Flammes en plein combat" width="320" height="240"></div>
+      <div class="puces" id="combats"></div>
+      <figcaption>728 attaques, chacune avec son effet. Et Noa, ton rival, prend toujours le Pokémon qui a l'avantage sur le tien.</figcaption></figure>
+    <div class="fiches">
+      <article class="chef" style="--c1:#2f7a3c;--c2:#174a2a"><div class="p"><img src="images/persos/lise.png" alt="Lise"></div><div class="d"><h3>Lise</h3><p>Type Plante, à Ville-Saule. Elle apprend à perdre comme on taille un rosier : on coupe, et ça repousse plus fort.</p><div class="b"><span class="badge-saule"></span>Badge Saule</div></div></article>
+      <article class="chef" style="--c1:#8a6a45;--c2:#46352a"><div class="p"><img src="images/persos/bastien.png" alt="Bastien"></div><div class="d"><h3>Bastien</h3><p>Type Roche, au Hameau de Silex. Il propose toujours à boire avant de se battre. Il ne retient pas ses coups pour autant.</p><div class="b"><span class="badge-silex"></span>Badge Silex</div></div></article>
+      <p>Avant chaque Champion, sept dresseurs et trois énigmes : des haies à ouvrir, des lys à accorder, des wagonnets à pousser, une balance à équilibrer.</p>
+    </div>
+  </div>
+  <div class="bord toits"></div>
+</section>
+
+<section class="bande">
+  <h2>Une aventure qui se souvient de toi</h2>
+  <p class="intro">Arracher un câble, prendre des notes ou ne rien faire n'a pas le même prix. Tes choix construisent ta réputation sur trois axes, Gloire, Savoir et Honneur, et les habitants t'en reparlent.</p>
+  <div class="ecrans">
+    <figure class="ecran"><div class="cadre"><img src="images/vues/c_starter.png" alt="La Professeure Tanneur te laisse choisir ton premier Pokémon"></div><figcaption><b>Cinq origines au choix</b>L'enfant de la Brume, de l'arène, de Cendre, de l'expédition ou de Lumen. Ton origine change des dialogues et ta réputation de départ.</figcaption></figure>
+    <figure class="ecran"><div class="cadre"><img src="images/vues/c_journal.png" alt="Une fiche du journal de quêtes"></div><figcaption><b>Douze quêtes à suivre</b>Le journal dit quoi faire, où aller, qui voir et ce que tu gagnes.</figcaption></figure>
+    <figure class="ecran"><div class="cadre"><img src="images/vues/c_carte.png" alt="La carte de Valdoré dans le jeu"></div><figcaption><b>Jamais perdu</b>La carte de la région montre un repère pour chaque objectif.</figcaption></figure>
+  </div>
+  <div class="bord sapins"></div>
+</section>
+<section class="bande bleue" id="pokemon" style="padding-bottom:70px">
+  <h2>Un Pokédex par région</h2>
+  <p class="intro">807 espèces en tout, réparties entre les cinq régions, sans aucune en commun. Valdoré en compte 164. Tes Pokémon et tes objets ne passent la frontière qu'après ta victoire à la Ligue.</p>
+  <div class="starters" style="color:var(--encre)">
+    <div class="fen"><div class="t">Brindibou</div><div class="socle"><img src="images/pokemon/722.png" alt=""></div><div class="c" id="s722"></div></div>
+    <div class="fen"><div class="t">Feunnec</div><div class="socle"><img src="images/pokemon/653.png" alt=""></div><div class="c" id="s653"></div></div>
+    <div class="fen"><div class="t">Otaquin</div><div class="socle"><img src="images/pokemon/728.png" alt=""></div><div class="c" id="s728"></div></div>
+  </div>
+  <p>Choisis ton premier Pokémon au laboratoire : il te suivra partout, dans les rues comme sur les sentiers. Voici les vingt-cinq espèces que tu peux déjà rencontrer dans la nature ou à la pêche.</p>
+  <div class="fen" style="color:var(--encre)"><div class="nuee" id="nuee"></div></div>
+</section>
+
+<section class="bande bleue" id="monde" style="padding-top:20px;background:#1a3260">
+  <h2>Cinq régions, une seule vie</h2>
+  <p class="intro">La saga suit ton personnage pendant dix-sept ans, de 11 à 28 ans. Elle est écrite jusqu'au bout. Seule Valdoré est en cours de création : les autres régions arriveront par mises à jour.</p>
+  <div class="monde"><img src="images/cine/monde.png" alt="Les cinq régions du monde d'Aster, vues du ciel" width="400" height="240"><span style="left:17%;top:45%">Valdoré</span><span style="left:46%;top:30%">Nordhal</span><span style="left:80%;top:41%">Sablesol</span><span style="left:63%;top:70%">Kaïrane</span><span style="left:29%;top:72%">Néo-Halcyon</span></div>
+  <ol class="actes">
+    <li><svg viewBox="0 0 46 72" aria-hidden="true"><path d="M8 71V16L23 2 38 16V71Z" fill="#57a05a" stroke="#07101f" stroke-width="3"/><path d="M23 2 38 16V71H26V16Z" fill="#0003"/><path d="M20 24V60" stroke="#eafff9" stroke-width="4"/></svg><span class="age">11 ans<br>an 1020</span><div><h3>Valdoré : La Voix dans la Brume</h3><p>Côtes de brume, falaises et montagnes. Le Pilier de l'Écho.</p></div><span class="etat">En cours</span></li>
+    <li><svg viewBox="0 0 46 72" aria-hidden="true"><path d="M8 71V16L23 2 38 16V71Z" fill="#b9d6dc" stroke="#07101f" stroke-width="3"/><path d="M23 2 38 16V71H26V16Z" fill="#0003"/><path d="M20 24V60" stroke="#eafff9" stroke-width="4"/></svg><span class="age">14 ans<br>an 1023</span><div><h3>Nordhal : Le Silence Blanc</h3><p>Fjords, aurores et volcans sous la glace. Le Pilier du Silence est figé depuis des années, et plus aucun écho n'en sort.</p></div><span class="etat prevu">Prévu</span></li>
+    <li><svg viewBox="0 0 46 72" aria-hidden="true"><path d="M8 71V16L23 2 38 16V71Z" fill="#d8933c" stroke="#07101f" stroke-width="3"/><path d="M23 2 38 16V71H26V16Z" fill="#0003"/><path d="M20 24V60" stroke="#eafff9" stroke-width="4"/></svg><span class="age">18 ans<br>an 1027</span><div><h3>Sablesol : Ce que le Sable a Oublié</h3><p>Canyons, oasis et cités en ruine. Le Pilier de la Mémoire garde le récit des Résonants, si l'on sait le lire.</p></div><span class="etat prevu">Prévu</span></li>
+    <li><svg viewBox="0 0 46 72" aria-hidden="true"><path d="M8 71V16L23 2 38 16V71Z" fill="#3da77d" stroke="#07101f" stroke-width="3"/><path d="M23 2 38 16V71H26V16Z" fill="#0003"/><path d="M20 24V60" stroke="#eafff9" stroke-width="4"/></svg><span class="age">23 ans<br>an 1032</span><div><h3>Kaïrane : Le Souffle des Tempêtes</h3><p>Un archipel de volcans, de récifs et de tempêtes. Le Pilier du Souffle.</p></div><span class="etat prevu">Prévu</span></li>
+    <li><svg viewBox="0 0 46 72" aria-hidden="true"><path d="M8 71V16L23 2 38 16V71Z" fill="#8478a6" stroke="#07101f" stroke-width="3"/><path d="M23 2 38 16V71H26V16Z" fill="#0003"/><path d="M20 24V60" stroke="#eafff9" stroke-width="4"/></svg><span class="age">28 ans<br>an 1037</span><div><h3>Néo-Halcyon : La Ville qui ne Dort Pas</h3><p>Une ville grande comme un continent, siège de Lumen Global. Le Pilier de l'Origine.</p></div><span class="etat prevu">Prévu</span></li>
+  </ol>
+  <div class="bord toits"></div>
+</section>
+
+<section class="bande" id="avancee">
+  <h2>Où en est le jeu ?</h2>
+  <p class="intro">Écho est en cours de développement. Il peut rester des bugs, et l'équilibre des combats change d'une version à l'autre : tes retours aident vraiment.</p>
+  <div class="avancee">
+    <div class="fen"><div class="t">Déjà jouable</div><div class="c"><ul><li>Bourg-Brume, Ville-Saule et le Hameau de Silex</li><li>Deux routes et une mine</li><li>Deux arènes et deux badges</li><li>Douze quêtes et six légendes</li><li>La nuit sans lampe, jusqu'à la fin de la version actuelle</li></ul></div></div>
+    <div class="fen"><div class="t">Prochaine étape</div><div class="c"><ul><li>La Route 3, le long de la corniche</li><li>Port-Corail, une ville au bord de la mer</li><li>Le troisième badge</li></ul></div></div>
+    <div class="fen"><div class="t">Prévu ensuite</div><div class="c"><ul><li>Le reste de Valdoré et son Grand Tournoi</li><li>Douze carrières, de Professeur à la voie de l'Ombre</li><li>Les quatre autres régions</li><li>Dix fins, dont une secrète</li></ul></div></div>
+  </div>
+  <div class="fen telecharger" style="margin-top:34px"><div class="t">Jouer maintenant</div><div class="c"><p>Le launcher est un petit fichier. Il installe le jeu (environ 370 Mo), puis le garde à jour tout seul. Tes sauvegardes ne bougent jamais. Gratuit, pour Windows.</p><p><a class="bouton" href="Echo.exe">Télécharger pour Windows</a></p><p class="note">Windows peut afficher un avertissement au premier lancement, car le launcher n'a pas de certificat payant. Télécharge-le seulement depuis ce site.</p></div></div>
+  <div class="bord sapins"></div>
 </section>
 </main>
-<script src="notes.js"></script><script src="site.js"></script>
+<script src="donnees.js"></script><script src="marche.js"></script><script src="notes.js"></script><script src="lieux.js"></script><script src="site.js"></script><script src="accueil.js"></script>
 </body></html>
