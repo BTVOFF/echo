@@ -9,7 +9,7 @@
 </head>
 <body data-page="wiki.html">
 <main>
-<header class="titre-page voile haut" id="haut" style="--img:url(images/cine/phare.png)"><h1>Le wiki de Valdoré</h1><p>L'aide de jeu pour la version actuelle, du réveil à Bourg-Brume jusqu'à la nuit sans lampe. Les solutions sont repliées : ouvre-les seulement si tu bloques.</p></header>
+<header class="titre-page voile haut" id="haut" style="--img:url(images/cine/phare.png)"><h1>Le wiki de Valdoré</h1><p>L'aide de jeu pour la version actuelle, du réveil à Bourg-Brume jusqu'au troisième badge, à Port-Corail. Les solutions sont repliées : ouvre-les seulement si tu bloques.</p></header>
 <div class="wiki">
 <aside><details class="fen" id="sommaire" open><summary>Sommaire</summary><nav id="liens" aria-label="Chapitres du wiki"></nav></details></aside>
 <div>
@@ -37,14 +37,15 @@
 <p>Tes Pokémon et tes objets restent dans leur région tant que tu n'as pas gagné sa Ligue. Rien n'est perdu : tu les retrouves en revenant, et tu peux les emmener partout après ta victoire. Les autres régions ne sont pas encore jouables.</p>
 </section>
 
-<section class="chap" id="quetes" data-g="Débuter"><header class="ban" style="--img:url(images/cine/voix.png)"><h2>Quêtes</h2><p>Douze quêtes, où les commencer et ce qu'elles rapportent.</p></header>
+<section class="chap" id="quetes" data-g="Débuter"><header class="ban" style="--img:url(images/cine/voix.png)"><h2>Quêtes</h2><p>Vingt quêtes, où les commencer et ce qu'elles rapportent.</p></header>
 <div class="texte2"><div><p>Dans le menu, ouvre « Quêtes ». Chaque fiche dit quoi faire, où aller, ce qu'il reste à trouver, qui voir et ce que tu gagnes.</p><p>La touche « Voir la carte » montre un repère à chaque endroit : rouge pour l'histoire, bleu pour les quêtes annexes. Plusieurs quêtes se terminent par un choix, et les habitants s'en souviennent.</p></div><div class="cadre"><img src="images/vues/c_journal.png" alt="Une fiche du journal de quêtes"></div></div>
 <h3>L'histoire</h3>
 <div class="quetes">
 <article class="quete"><img src="images/persos/heros_m_face.png" alt=""><div><h4>La voix dans la brume</h4><p>Quête principale, dès le début.</p><p class="gain">L'histoire de Valdoré</p></div></article>
 <article class="quete"><img src="images/persos/fillette.png" alt=""><div><h4>La neuvième lampe</h4><p>La petite Nine, au Hameau de Silex.</p><p class="gain" data-objet="CS06">CS06 Éclate-Roc</p>
 <details class="sol"><summary>Le chemin</summary><div><p>Écoute la petite Nine, parle à Madame Aubry, puis à Odette, la mécanicienne, puis au mineur Albin. Il te donne Éclate-Roc. La galerie murée est dans les Grottes, au nord des grands cristaux. Rapporte ce que tu y trouves au vieil Anatole.</p></div></details></div></article>
-<article class="quete"><img src="images/persos/lou.png" alt=""><div><h4>La nuit sans lampe</h4><p>Au Hameau de Silex, après le Badge Silex et la neuvième lampe. <a href="#nuit">Se préparer</a></p><p class="gain">La fin de cette partie de l'histoire</p></div></article>
+<article class="quete"><img src="images/persos/lou.png" alt=""><div><h4>La nuit sans lampe</h4><p>Au Hameau de Silex, après le Badge Silex et la neuvième lampe. <a href="#nuit">Se préparer</a></p><p class="gain">La route de la mer</p></div></article>
+<article class="quete"><img src="images/persos/marine.png" alt=""><div><h4>Ceux qui marchent dans l'eau</h4><p>Marine, sur la plage de Port-Corail. <a href="#eaux">Se préparer</a></p><p class="gain">Badge Corail</p></div></article>
 </div>
 <h3>Les quêtes annexes</h3>
 <div class="quetes">
@@ -61,6 +62,21 @@
 <article class="quete"><img src="images/persos/garde.png" alt=""><div><h4>Votre dossier est en cours</h4><p>Honorin, le garde de la Route 2.</p><p class="gain" data-objet="Loupe">Loupe</p>
 <details class="sol"><summary>Où aller</summary><div><p>Commence au bureau foncier de Lumen, à Ville-Saule. Fais signer le formulaire 11-B à Honorin, puis rends-le au guichet n° 2, pas au n° 1.</p></div></details></div></article>
 <article class="quete"><img src="images/persos/mathilde.png" alt=""><div><h4>Elle était montée</h4><p>Mathilde, dans la maison brûlée du Hameau.</p><p class="gain">L'amitié de Bastien</p></div></article>
+<article class="quete"><img src="images/persos/fermiere.png" alt=""><div><h4>Les ruches muettes</h4><p>Doucette, l'apicultrice, près de la mare des <a href="#vergers">Vergers</a>.</p><p class="gain" data-objet="Mouchoir Soie">Mouchoir Soie et 3 Miel</p>
+<details class="sol"><summary>Les trois Bombydou</summary><div><p>Un près de la mare, un au sud dans l'herbe haute, un autour du moulin. Ne leur cours pas après : trouve le geste qui les rassure.</p></div></details></div></article>
+<article class="quete"><img src="images/persos/maryvonne.png" alt=""><div><h4>Pas une caisse de plus</h4><p>Maryvonne, sur le quai de Port-Corail.</p><p class="gain" data-objet="CS04">CS04 Force</p>
+<details class="sol"><summary>Les preuves</summary><div><p>Il en faut deux sur trois : le conteneur blanc à l'ouest du quai, le tas de bouées au nord, derrière la coque de bateau, et le registre dans le bureau de la capitainerie.</p></div></details>
+<details class="sol"><summary>Les trois fins</summary><div><p>Lire les preuves devant tout le monde augmente ton Honneur. Les vendre au directeur rapporte 8 000 Pokédollars et te coûte beaucoup d'Honneur. Négocier augmente le plus ton Honneur, mais il faut déjà être « Respecté ». Tu reçois Force dans les trois cas.</p></div></details></div></article>
+<article class="quete"><img src="images/persos/clarisse.png" alt=""><div><h4>Poste restante</h4><p>Une bouteille à la mer, sur la Route 3 ou à Port-Corail.</p><p class="gain" data-objet="Perle Triple">Perle Triple</p>
+<details class="sol"><summary>Les six bouteilles</summary><div><p>Une près de l'épave de la Corniche, une sur le rivage ouest des Salines, et quatre à Port-Corail : à l'ouest de la plage, au milieu, à l'est, et au bout des docks.</p></div></details>
+<details class="sol"><summary>Qui répond ?</summary><div><p>Quelqu'un qui écrit « Stop » à la fin de ses phrases. Va t'asseoir sur le banc, près du sémaphore de la Corniche.</p></div></details></div></article>
+<article class="quete"><img src="images/vues/v_cplage.png" alt="" style="object-fit:cover;object-position:32% 45%"><div><h4>Le voleur de la plage</h4><p>Un Goélise, près de la chaise de Marine.</p><p class="gain" data-objet="Lunettes Noires">Lunettes Noires et Pépite</p>
+<details class="sol"><summary>Où il se pose</summary><div><p>Sur la plage, puis plus à l'est près de la maison du passeur, puis sur les Hauteurs, puis sur les docks. Son nid est derrière le glacier.</p></div></details></div></article>
+<article class="quete"><img src="images/persos/celestin.png" alt=""><div><h4>Le premier Gala</h4><p>Célestin Dorval, au théâtre de la Coquille.</p><p class="gain" data-objet="Lentilscope">Lentilscope</p>
+<details class="sol"><summary>Comment gagner quinze points</summary><div><p>Cinq tableaux. Donne à la salle le style qu'elle attend, ou suis la roue : Force, Audace, Beauté, Grâce, Esprit, puis encore Force. Faire les deux à la fois rapporte cinq points. Ne joue jamais deux fois de suite le même style. Tu peux recommencer autant que tu veux.</p></div></details></div></article>
+<article class="quete"><img src="images/persos/matthias.png" alt=""><div><h4>Ferraille et vieilles dettes</h4><p>Matthias, le ferrailleur, au nord-est de Port-Corail.</p><p class="gain" data-objet="Méga Canne">Méga Canne</p>
+<details class="sol"><summary>Les cinq pièces</summary><div><p>Devant sa maison, à gauche de la coque de bateau, au bout des docks, près du kiosque à musique et à gauche de la maison du passeur.</p></div></details></div></article>
+<article class="quete"><img src="images/persos/perig.png" alt=""><div><h4>Le Clocher noyé</h4><p>Perig, le passeur, sur son ponton de Port-Corail.</p><p class="gain" data-objet="Grelot Coque">Grelot Coque</p></div></article>
 </div></section>
 
 <section class="chap" id="objets" data-g="Débuter"><header class="ban" style="--img:url(images/vues/c_sac.png)"><h2>Objets utiles</h2><p>Ce qui change vraiment ton aventure, et qui te le donne.</p></header>
@@ -68,10 +84,15 @@
 <article class="lot"><i data-objet="Multi Exp"></i><h4>Multi Exp</h4><p>Toute l'équipe gagne de l'expérience.</p><small>La Professeure Tanneur, avec 10 espèces attrapées</small></article>
 <article class="lot"><i data-objet="Œuf Chance"></i><h4>Œuf Chance</h4><p>Le Pokémon qui le tient gagne plus d'expérience.</p><small>La Professeure Tanneur, avec 25 espèces</small></article>
 <article class="lot"><i data-objet="Pièce Rune"></i><h4>Pièce Rune</h4><p>Double l'argent gagné en combat.</p><small>Hélène, après les trois huiles</small></article>
-<article class="lot"><i data-objet="Eau Mystique"></i><h4>Eau Mystique</h4><p>Renforce les attaques Eau.</p><small>Gwen, à la fin de la quête d'Ewen</small></article>
+<article class="lot"><i data-objet="Eau Mystique"></i><h4>Eau Mystique</h4><p>Renforce les attaques Eau.</p><small>Gwen à la fin de la quête d'Ewen, Isidro ou Marine à Port-Corail</small></article>
 <article class="lot"><i data-objet="Charbon"></i><h4>Charbon</h4><p>Renforce les attaques Feu.</p><small>Mathilde, au Hameau de Silex</small></article>
 <article class="lot"><i data-objet="Rune Sort"></i><h4>Rune Sort</h4><p>Renforce les attaques Spectre.</p><small>Ida, la fossoyeuse du Hameau</small></article>
 <article class="lot"><i data-objet="Pierre Stase"></i><h4>Pierre Stase</h4><p>Empêche l'évolution.</p><small>Wilfried, le géologue, après la Salle des Orgues</small></article>
+<article class="lot"><i data-objet="Restes"></i><h4>Restes</h4><p>Le Pokémon qui les tient récupère un peu de PV à chaque tour.</p><small>L'ancien chemin des douaniers, sur la Corniche, avec Force. Ou la mère de la maison de la dune, après la nuit de garde</small></article>
+<article class="lot"><i data-objet="Grelot Coque"></i><h4>Grelot Coque</h4><p>Rend des PV à chaque attaque qui touche.</p><small>Le Clocher noyé, ou Mamm Enora</small></article>
+<article class="lot"><i data-objet="Lentilscope"></i><h4>Lentilscope</h4><p>Augmente les coups critiques.</p><small>Le photographe de Port-Corail, ou le Gala</small></article>
+<article class="lot"><i data-objet="Lunettes Sages"></i><h4>Lunettes Sages</h4><p>Renforce les attaques spéciales.</p><small>Ronan, au sémaphore de la Corniche</small></article>
+<article class="lot"><i data-objet="Roche Lisse"></i><h4>Roche Lisse</h4><p>Prolonge les tempêtes de sable.</p><small>Morgat, la conteuse du Val des Cascades</small></article>
 </div></section>
 
 <section class="chap" id="aide" data-g="Débuter"><header class="ban court" style="--img:url(images/cine/relais.png)"><h2>Problèmes et réglages</h2><p>Sauvegardes, lancement et image.</p></header>
@@ -83,7 +104,7 @@
 </section>
 
 <section class="chap" id="carte" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/cine/bourg.png)"><h2>La carte de Valdoré</h2><p>Dans le jeu, elle s'ouvre depuis ton sac.</p></header>
-<p>Les lieux jouables vont pour l'instant de Bourg-Brume au Hameau de Silex. Touche un numéro pour ouvrir son chapitre.</p>
+<p>Les lieux jouables vont pour l'instant de Bourg-Brume à Port-Corail. Touche un numéro pour ouvrir son chapitre.</p>
 <div class="monde-carte" id="region"></div>
 </section>
 
@@ -92,13 +113,22 @@
 <h3>Les bâtiments</h3><div class="bats" data-bats="bourg"></div>
 </section>
 
-<section class="chap" id="route1" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_r1b.png)"><h2>Route 1 : le Sentier des Brumes</h2><p>Des ponts, des clairières et sept dresseurs.</p></header>
+<section class="chap" id="route1" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_r1b.png)"><h2>Route 1 : le Sentier des Brumes</h2><p>La première moitié de la route. Des ponts, des clairières et sept dresseurs.</p></header>
 <div data-carte="route1"></div>
 <p>Une randonneuse soigne ton équipe vers le milieu du sentier. Dans la clairière du relais, un agent Lumen te barre la route : arrive avec une équipe en forme.</p>
 <h3>Pokémon sauvages</h3><div class="sauv" data-sauv="sauvages"></div>
 <h3>Dresseurs</h3><div class="dress" data-dress="route1"></div>
 <h3>Les objets cachés</h3>
 <details class="sol"><summary>Où chercher</summary><div><p>Une Potion, un Antidote et deux Poké Balls se trouvent au bord du sentier. Trois autres objets sont derrière des obstacles : une clairière fermée par deux petits arbres, un raccourci au sud et une alcôve derrière des rochers. Reviens avec Coupe, que t'apprend le jardinier de Ville-Saule, puis avec Éclate-Roc.</p><div data-tresors="route1"></div></div></details>
+</section>
+
+<section class="chap" id="vergers" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_ver3.png);--cadre:50% 22%"><h2>Route 1 : les Vergers</h2><p>La deuxième moitié de la route. Une ferme, un moulin et des ruches qui se taisent.</p></header>
+<div data-carte="vergers"></div>
+<p>La fermière Hortense soigne ton équipe au milieu de la route. Les deux bâtiments sont ouverts.</p>
+<h3>Les bâtiments</h3><div class="bats" data-bats="vergers"></div>
+<h3>Pokémon sauvages</h3><div class="sauv" data-sauv="sauv_vergers"></div>
+<h3>Dresseurs</h3><div class="dress" data-dress="vergers"></div>
+<h3>Les objets cachés</h3><details class="sol"><summary>Où chercher</summary><div><div data-tresors="vergers"></div></div></details>
 </section>
 
 <section class="chap" id="saule" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_lac.png)"><h2>Ville-Saule</h2><p>La grande ville des saules et des jardins, avec son lac et sa tour.</p></header>
@@ -118,7 +148,16 @@
 <details class="sol"><summary>Ysolde, la tisserande</summary><div><p>Montre-lui un Pokémon de type Normal.</p><p class="gain" data-objet="Mouchoir Soie">Mouchoir Soie</p></div></details>
 </section>
 
-<section class="chap" id="route2" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_r2a.png)"><h2>Route 2 : la Forêt de la Saule</h2><p>Une forêt d'automne, coupée en deux par un barrage.</p></header>
+<section class="chap" id="cascades" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_val2.png);--cadre:50% 30%"><h2>Route 2 : le Val des Cascades</h2><p>La première moitié de la route. De l'eau partout, et même un peu trop.</p></header>
+<div data-carte="cascades"></div>
+<p>Le chemin monte par des escaliers, passe au-dessus de la chute, puis redescend vers la forêt. Au campement, écoute Morgat jusqu'au bout : elle donne la Roche Lisse.</p>
+<h3>Le bâtiment</h3><div class="bats" data-bats="cascades"></div>
+<h3>Pokémon sauvages</h3><div class="sauv" data-sauv="sauv_cascades"></div>
+<h3>Dresseurs</h3><div class="dress" data-dress="cascades"></div>
+<h3>Les objets cachés</h3><details class="sol"><summary>Où chercher</summary><div><div data-tresors="cascades"></div></div></details>
+</section>
+
+<section class="chap" id="route2" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_r2a.png)"><h2>Route 2 : la Forêt de la Saule</h2><p>La deuxième moitié de la route. Une forêt d'automne, coupée en deux par un barrage.</p></header>
 <div data-carte="route2"></div>
 <p>Une herboriste propose une infusion qui soigne ton équipe. Au pont-barrage, un contremaître de Lumen te barre la route, puis Pia te défie juste après : soigne-toi avant de monter sur le pont.</p>
 <h3>Pokémon sauvages</h3><div class="sauv" data-sauv="sauvages2"></div>
@@ -140,12 +179,49 @@
 
 <section class="chap" id="silex" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/jour_forge.png)"><h2>Le Hameau de Silex</h2><p>Un village de mineurs, au fond d'un cirque de pierre.</p></header>
 <div data-carte="silex"></div>
-<p>À l'est, la Route 3 est fermée par un éboulement. C'est la fin de la version actuelle.</p>
+<p>À l'est, un éboulement ferme la <a href="#route3">Route 3</a>. Quand « La nuit sans lampe » est terminée, il n'en reste qu'une rangée de pierres : casse celle du milieu avec Éclate-Roc.</p>
 <h3>Les bâtiments</h3><div class="bats" data-bats="silex"></div>
+</section>
+
+<section class="chap" id="route3" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_cor2.png);--cadre:50% 14%"><h2>Route 3 : la Corniche</h2><p>La première moitié de la route. Une falaise rouge, une épave et la mer à perte de vue.</p></header>
+<div data-carte="route3"></div>
+<h3>Le bâtiment</h3><div class="bats" data-bats="route3"></div>
+<h3>Pokémon sauvages</h3><div class="sauv" data-sauv="sauv_route3" data-fond="mer"></div>
+<h3>Dresseurs</h3><div class="dress" data-dress="route3"></div>
+<h3>Secrets de la route</h3>
+<details class="sol"><summary>L'ancien chemin des douaniers</summary><div><p>Un gros rocher le ferme, à l'est de la route. Reviens avec Force, que tu reçois à la fin de la grève de Port-Corail. Pousse le rocher : des Restes t'attendent derrière.</p></div></details>
+<details class="sol"><summary>La cloche sous la mer</summary><div><p>On l'entend de la Corniche, mais on n'y va qu'en barque. Demande à Perig, à Port-Corail.</p></div></details>
+<details class="sol"><summary>Les objets cachés</summary><div><div data-tresors="route3"></div></div></details>
+</section>
+
+<section class="chap" id="salines" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_sal2.png);--cadre:50% 30%"><h2>Route 3 : les Salines</h2><p>La deuxième moitié de la route. Des bassins roses, blancs et bleus, et des gens qui dorment mal.</p></header>
+<div data-carte="salines"></div>
+<p>Près des bassins, un agent foncier de Lumen veut faire signer un contrat au saunier Le Gall. Demande-lui d'abord comment il connaît Jakez : ton Savoir augmente. Bats-le ensuite, et Le Gall te donne deux Huiles Max.</p>
+<h3>Le bâtiment</h3><div class="bats" data-bats="salines"></div>
+<h3>Pokémon sauvages</h3><div class="sauv" data-sauv="sauv_salines" data-fond="mer"></div>
+<h3>Dresseurs</h3><div class="dress" data-dress="salines"></div>
+<h3>Les objets cachés</h3><details class="sol"><summary>Où chercher</summary><div><div data-tresors="salines"></div></div></details>
+</section>
+
+<section class="chap" id="corail" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_cplage.png);--cadre:50% 55%"><h2>Port-Corail</h2><p>Une plage au soleil, des docks en grève, et une ville qui ferme ses portes à clé la nuit.</p></header>
+<div data-carte="corail"></div>
+<h3>À savoir</h3>
+<ul>
+<li><strong>La plage</strong> est à l'ouest, <strong>les Hauteurs</strong> au nord-ouest, <strong>les docks</strong> au sud-est et <strong>la ferraille de Matthias</strong> au nord-est.</li>
+<li><strong>L'arène est fermée</strong> à ton arrivée. Va parler à Marine, sur la plage : c'est le début de <a href="#eaux">Ceux qui marchent dans l'eau</a>.</li>
+<li><strong>À l'est</strong>, la route des tourbières est encore fermée. C'est la fin de la version actuelle.</li>
+</ul>
+<h3>Les bâtiments</h3><div class="bats" data-bats="corail"></div>
+<h3>Les petites énigmes</h3>
+<details class="sol"><summary>L'aquarium et ses trois questions</summary><div><p>Six, mille, et Capitaine.</p><p class="gain" data-objet="Bel’Écaille">Bel'Écaille</p></div></details>
+<details class="sol"><summary>Le titre de la grande toile</summary><div><p>« Ceux qui reviennent ».</p><p class="gain" data-objet="Eau Mystique">Eau Mystique</p></div></details>
+<details class="sol"><summary>La note de la pianiste</summary><div><p>Réponds Mi, puis Ré. Pour finir, il faut un silence.</p><p class="gain" data-objet="Grelot Zen">Grelot Zen</p></div></details>
+<h3>Les objets cachés</h3><details class="sol"><summary>Où chercher</summary><div><div data-tresors="corail"></div></div></details>
 </section>
 
 <section class="chap" id="peche" data-g="Explorer Valdoré"><header class="ban" style="--img:url(images/vues/v_plage.png)"><h2>Pêche</h2><p>Une canne, de la patience et beaucoup de Magicarpe.</p></header>
 <p>Yann te donne la Canne d'Ewen pendant la quête « Le bateau d'Ewen ». Place-toi face à l'eau, puis utilise-la depuis ton sac. Tu peux pêcher par-dessus la berge.</p>
+<p>À Port-Corail, Matthias te donne la Méga Canne à la fin de « Ferraille et vieilles dettes ». Elle attire de bien plus grosses prises, dans les mêmes eaux.</p>
 <div id="peche-t"></div></section>
 
 <section class="chap" id="arene" data-g="Arènes"><header class="ban" style="--img:url(images/vues/a_lise.png)"><h2>L'arène de Lise</h2><p>Le Jardin des Quatre Sources, à Ville-Saule. Type Plante.</p></header>
@@ -170,6 +246,17 @@
 <div class="deux"><div><h3>Les sept dresseurs</h3><div class="dress" data-dress="arene2"></div></div><div><h3>Le plan</h3><div data-carte="arene2" class="haute"></div></div></div>
 </section>
 
+<section class="chap" id="arene3" data-g="Arènes"><header class="ban" style="--img:url(images/vues/a_marine.png)"><h2>L'arène de Marine</h2><p>Les Écluses, à Port-Corail. Type Eau.</p></header>
+<p>Sept dresseurs et trois énigmes. La Plante et l'Électrik sont efficaces contre presque toute son équipe. Attention à Maraiste : l'Électrik ne lui fait rien, mais la Plante lui fait très mal.</p>
+<div data-champ="marine"></div>
+<ul class="gains"><li><span data-badge="corail"></span>Badge Corail</li><li>Plafond de niveau 36</li><li data-objet="CT55">CT55 Ébullition</li><li data-objet="Eau Mystique">Eau Mystique</li></ul>
+<h3>Les trois énigmes</h3>
+<article class="enigme"><img src="images/vues/a_sas.png" alt="Le premier sas de l'arène"><div><h4>Le sas</h4><p>L'eau ne disparaît jamais : tourner une vanne la fait changer de bassin. Bassin plein, la passerelle flotte et on traverse d'ouest en est. Bassin vide, on traverse à pied, du nord au sud.</p><details class="sol"><summary>La solution</summary><div><p>Tourne la seule vanne, orange et rose. Le bassin orange se vide : passe au fond.</p></div></details></div></article>
+<article class="enigme"><img src="images/vues/a_ecluses.png" alt="Des bassins reliés par des vannes"><div><h4>Les vases communicants</h4><p>Cinq bassins, quatre vannes. Chaque vanne relie les deux bassins de ses couleurs.</p><details class="sol"><summary>Un conseil</summary><div><p>La sortie est tout droit, derrière le bassin violet puis le bassin vert. Il faut qu'ils soient vides tous les deux en même temps.</p></div></details><details class="sol"><summary>La solution</summary><div><p>Tourne les vannes dans cet ordre, en marchant de l'une à l'autre :</p><ol class="ordre"><li><i style="--c:linear-gradient(90deg,#3f76d8 50%,#c8372f 50%)"></i>Bleu et rouge</li><li><i style="--c:linear-gradient(90deg,#8a5cc8 50%,#c8372f 50%)"></i>Violet et rouge</li><li><i style="--c:linear-gradient(90deg,#4a9c4c 50%,#8a5cc8 50%)"></i>Vert et violet</li><li><i style="--c:linear-gradient(90deg,#f2c832 50%,#3f76d8 50%)"></i>Jaune et bleu</li><li><i style="--c:linear-gradient(90deg,#3f76d8 50%,#c8372f 50%)"></i>Bleu et rouge</li><li><i style="--c:linear-gradient(90deg,#8a5cc8 50%,#c8372f 50%)"></i>Violet et rouge</li></ol></div></details></div></article>
+<article class="enigme"><img src="images/vues/a_rigole.png" alt="Des dalles mouillées et des bornes"><div><h4>La rigole</h4><p>Des dalles mouillées : tu glisses jusqu'au prochain obstacle. Tu ne peux pas rester coincé.</p><details class="sol"><summary>La solution</summary><div><p>Entre par la colonne de droite des marches, puis glisse :</p><ol class="fleches"><li>↑</li><li>→</li><li>↑</li><li>→</li><li>↑</li><li>←</li><li>↓</li><li>←</li><li>↑</li></ol></div></details></div></article>
+<div class="deux"><div><h3>Les sept dresseurs</h3><div class="dress" data-dress="arene3"></div><details class="sol"><summary>Les objets cachés</summary><div><div data-tresors="arene3"></div></div></details></div><div><h3>Le plan</h3><div data-carte="arene3" class="haute"></div></div></div>
+</section>
+
 <section class="chap" id="legendes" data-g="Histoire et secrets"><header class="ban" style="--img:url(images/cine/resonants.png)"><h2>Les Légendes de Valdoré</h2><p>Une vieille berceuse parle d'une montagne qui dort.</p></header>
 <p>Chacun des six lieux anciens de la région garde un couplet de la berceuse. Tu peux les découvrir dans l'ordre que tu veux.</p>
 <div class="legs">
@@ -180,6 +267,7 @@
 <article class="leg"><div class="vig" data-lieu="grottes,60,8"></div><h4>La Salle des Orgues</h4><p>Grottes de Silex, au nord-est du lac noir</p></article>
 <article class="leg"><div class="vig"><img src="images/vues/n_silex.png" alt="Le Seuil des Géants, la nuit"></div><h4>Le Seuil des Géants</h4><p>Hameau de Silex, tout au nord</p></article>
 </div>
+<p>On raconte qu'un septième endroit se souvient de la berceuse. Il n'est pas sur la terre ferme : c'est <a href="#quetes">Le Clocher noyé</a>, au large de la Route 3.</p>
 <h3>Les solutions</h3>
 <details class="sol"><summary>La Chapelle, la Tour et les pierres</summary><div><p>À la chapelle, allume un cierge avant de lire le registre. À la tour, monte jusqu'à la cloche et murmure quelque chose : aucune réponse n'est mauvaise. Au Cercle des Rainettes, il faut attendre la nuit.</p></div></details>
 <details class="sol"><summary>La Salle des Orgues</summary><div><p>Touche les quatre cristaux, dans l'ordre que tu veux. La réponse vient d'ailleurs.</p></div></details>
@@ -189,6 +277,13 @@
 <section class="chap" id="nuit" data-g="Histoire et secrets"><header class="ban" style="--img:url(images/vues/n_phare.png)"><h2>La nuit sans lampe</h2><p>Un soir, la lampe du phare s'éteint.</p></header>
 <div class="texte2"><div><p>La scène commence au Hameau de Silex quand tu as le Badge Silex et que « La neuvième lampe » est terminée.</p><p>Arrive avec une équipe en forme : deux combats t'attendent, jusqu'au niveau 29.</p>
 <details class="sol"><summary>Lou ou la machine ?</summary><div><p>Les deux choix mènent au phare. Mais ils ne sauvent pas les mêmes gens, et la fin de la quête « Le bateau d'Ewen » compte aussi.</p></div></details></div><div class="cadre"><img src="images/vues/n_jetee.png" alt="La jetée de Bourg-Brume, la nuit"></div></div>
+</section>
+
+<section class="chap" id="eaux" data-g="Histoire et secrets"><header class="ban" style="--img:url(images/vues/n_cplage.png)"><h2>Ceux qui marchent dans l'eau</h2><p>À Port-Corail, quelqu'un appelle les gens par leur prénom, la nuit.</p></header>
+<div class="texte2"><div><p>L'histoire commence sur la plage, quand tu parles à Marine. Elle mène à une nuit de garde, puis à la réouverture de l'arène.</p>
+<p>Deux combats t'attendent avant l'arène : Noa, sur la plage, puis la contrôleuse du hangar n° 4, avec des Pokémon jusqu'au niveau 29. Soigne ton équipe avant d'accepter la nuit de garde : la suite s'enchaîne.</p>
+<details class="sol"><summary>Où aller</summary><div><p>Parle à Marine, puis à Noa, plus loin sur le sable. Va chez Basile, près des docks. Entre ensuite dans le hangar n° 4, et retourne voir Marine sur la plage. Après l'arène, passe chez Matthias.</p></div></details>
+<details class="sol"><summary>Que faire de la bouée ?</summary><div><p>La casser augmente ton Honneur. L'envoyer à la Professeure Tanneur augmente ton Savoir. La laisser une minute à Basile compte surtout pour lui. Aucun choix ne ferme la suite.</p></div></details></div><div class="cadre"><img src="images/vues/v_ilot.png" alt="Le clocher noyé, au large de la Corniche"></div></div>
 </section>
 
 <section class="chap" id="dex" data-g="Listes"><header class="ban court" style="--img:url(images/vues/v_r1c.png)"><h2>Pokédex par région</h2><p>Les espèces attribuées à chaque région.</p></header>
@@ -204,9 +299,10 @@
 <div class="quetes">
 <article class="quete obs"><img src="images/obstacles/coupe.png" alt=""><div><h4>Coupe</h4><p>Pour les petits arbres.</p><p class="gain" data-objet="CS01">CS01, donnée par le jardinier de Ville-Saule</p></div></article>
 <article class="quete obs"><img src="images/obstacles/roc.png" alt=""><div><h4>Éclate-Roc</h4><p>Pour les rochers fissurés.</p><p class="gain" data-objet="CS06">CS06, donnée par le mineur Albin, au Hameau de Silex</p></div></article>
+<article class="quete obs"><img src="images/obstacles/force.png" alt=""><div><h4>Force</h4><p>Pour pousser les gros rochers.</p><p class="gain" data-objet="CS04">CS04, donnée à la fin de la grève de Port-Corail</p></div></article>
 </div>
 <h3>À venir</h3>
-<div class="tab"><table><tr><th>Capacité</th><th>Obstacle</th></tr><tr><td>Force</td><td>Gros rochers</td></tr><tr><td>Surf</td><td>Eau</td></tr><tr><td>Vol</td><td>Voyage entre les villes</td></tr><tr><td>Cascade</td><td>Chutes d'eau</td></tr><tr><td>Plongée</td><td>Fonds marins</td></tr></table></div>
+<div class="tab"><table><tr><th>Capacité</th><th>Obstacle</th></tr><tr><td>Surf</td><td>Eau</td></tr><tr><td>Vol</td><td>Voyage entre les villes</td></tr><tr><td>Cascade</td><td>Chutes d'eau</td></tr><tr><td>Plongée</td><td>Fonds marins</td></tr></table></div>
 </section>
 </div></div>
 </main>

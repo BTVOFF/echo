@@ -10,7 +10,8 @@ const marcheur = nom => { const k = typeof MARCHE === "undefined" ? -1 : MARCHE.
 // Les badges, dessinés pour Valdoré
 const BADGES = {
   saule: `<svg viewBox="0 0 44 44" role="img" aria-label="Badge Saule"><circle cx="22" cy="22" r="20" fill="#dca23a" stroke="#6b430b" stroke-width="2"/><circle cx="22" cy="22" r="15" fill="#fff3c9"/><path d="M12 31C10 18 19 9 34 10 34 25 26 34 12 31Z" fill="#3f9a4b" stroke="#1f5b2b" stroke-width="2"/><path d="M12 32C17 24 23 18 30 14M18 25l-1-6M22 20l0-5M20 24l6 1M25 19l5 1" fill="none" stroke="#d6f3c4" stroke-width="1.6"/></svg>`,
-  silex: `<svg viewBox="0 0 44 44" role="img" aria-label="Badge Silex"><path d="M22 2 40 13V31L22 42 4 31V13Z" fill="#8d8f98" stroke="#33353d" stroke-width="2"/><path d="M22 7 35 15V29L22 37 9 29V15Z" fill="#d7d9df"/><path d="M22 9 29 19 25 34H19L15 19Z" fill="#46c2bd" stroke="#176764" stroke-width="2"/><path d="M22 9V34M15 19H29" stroke="#c9fbf4" stroke-width="1.6"/></svg>`
+  silex: `<svg viewBox="0 0 44 44" role="img" aria-label="Badge Silex"><path d="M22 2 40 13V31L22 42 4 31V13Z" fill="#8d8f98" stroke="#33353d" stroke-width="2"/><path d="M22 7 35 15V29L22 37 9 29V15Z" fill="#d7d9df"/><path d="M22 9 29 19 25 34H19L15 19Z" fill="#46c2bd" stroke="#176764" stroke-width="2"/><path d="M22 9V34M15 19H29" stroke="#c9fbf4" stroke-width="1.6"/></svg>`,
+  corail: `<svg viewBox="0 0 44 44" role="img" aria-label="Badge Corail"><path d="M22 2C31 9 40 18 40 27A18 15 0 0 1 4 27C4 18 13 9 22 2Z" fill="#2f7fc4" stroke="#123a66" stroke-width="2"/><path d="M22 8C29 14 35 20 35 27A13 10.5 0 0 1 9 27C9 20 15 14 22 8Z" fill="#cdeefa"/><path d="M22 36V22M22 31C16 30 13 26 13 21M22 27C28 26 31 23 31 18M22 24C19 21 18 18 19 14M13 25L10 23M31 22L34 22M24 20C25 18 25 16 24 13" fill="none" stroke="#d8434f" stroke-width="3" stroke-linecap="round"/></svg>`
 };
 
 const ici = document.body.dataset.page;

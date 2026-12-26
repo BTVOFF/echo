@@ -49,6 +49,22 @@
   "Il a l'air de dormir. Ses élèves jurent qu'il pratique la garde de la montagne. Autrefois, il a enseigné à un garçon à l'écharpe trop longue.", null],
  ["Mathilde Rey", "La femme de la maison brûlée", null, "Hameau de Silex",
   "La nuit de l'accident de la mine, sa maison a pris feu. Depuis, un homme change de trottoir quand il la croise.", null],
+ ["Port-Corail"],
+ ["Marine", "Championne de type Eau", "27 ans", "Plage de Port-Corail",
+  "Sauveteuse avant d'être Championne. Sèche, drôle, au bout du rouleau. Depuis l'hiver, elle passe ses nuits sur une chaise haute, face à la mer, et son arène reste fermée. Dix-sept personnes sont entrées dans l'eau. Elle les a toutes ramenées.",
+  "Une veste rouge de sauveteuse, des cheveux toujours mouillés et de grands cernes.", "On coule toujours moins vite à deux.", "La pancarte de son arène"],
+ ["Basile", "Docker", null, "Port-Corail",
+  "Le frère d'Ewen, le pêcheur de Bourg-Brume. Doux, fatigué. Une nuit de janvier, il a marché dans la mer jusqu'au menton, et il en est revenu tout seul. Il le raconte sans honte.", null],
+ ["Matthias Groll", "Ferrailleur", "55 ans", "Port-Corail",
+  "Bourru devant les gens, tendre quand il croit être seul. Il répare le même bateau depuis neuf ans. Il a fait des bêtises autrefois, et il a connu Aurèle quand celui-ci n'était qu'un gosse.", null],
+ ["Maryvonne", "Déléguée des dockers", "58 ans", "Quai de Port-Corail",
+  "On l'entend du bout des docks. Elle refuse de porter une seule caisse blanche de plus tant qu'on ne lui dit pas ce qu'il y a dedans.", null],
+ ["Mademoiselle Clarisse", "Celle qui écrit à la mer", "64 ans", "Hauteurs de Port-Corail",
+  "Son fiancé est parti en mer il y a quarante ans. Depuis, elle poste une lettre par mois dans une bouteille. Le plus étrange, c'est qu'on lui répond.", null],
+ ["Théophraste", "Gardien du sémaphore", "66 ans", "La Corniche",
+  "Un vieil homme timide, qui parle comme on envoie un télégramme. Stop. Tous les jours, à six heures, il s'assoit sur le même banc. Stop.", null],
+ ["Célestin Dorval", "Directeur du Gala", null, "Théâtre de la Coquille",
+  "Grandiose, même pour demander le sel. Il prépare le premier Gala de Port-Corail pour la septième année de suite. Il lui manque un numéro.", null],
  ["Lumen"],
  ["Silas Morven", "Directeur du Consortium Lumen", "50 ans", "Cité Lumen",
   "L'homme qui a remis la lumière à Valdoré, ou celui qui l'a achetée, selon la personne qui te répond. Il croit sincèrement agir pour le bien de tous. Il n'apparaît pas encore dans la version actuelle.", null],
@@ -56,6 +72,10 @@
   "Fille du chef du Syndicat Cendre, l'organisation qu'Aurèle a fait tomber quand il avait onze ans. Elle dit ne jamais se déplacer elle-même. Méfie-toi si tu la croises.", null],
  ["Pia Rovel", "Ta deuxième rivale", "10 ans", "Route 2",
   "La fille d'une dirigeante du Consortium. Elle a trois Pokémon Électrik, tous rares, et un garde du corps très patient. Elle n'a jamais perdu, parce qu'on la laisse gagner.", null],
+ ["Anselme Vauquelin", "Directeur du port", null, "Capitainerie de Port-Corail",
+  "Poli comme une porte fermée. Il possède un tampon « REFUSÉ », et l'autre est introuvable. Il assure que les caisses blanches contiennent du matériel de bureau.", null],
+ ["Contrôleuse Ravel", "Responsable du hangar n° 4", null, "Docks de Port-Corail",
+  "Elle dort très bien, merci. Elle croit rendre service aux gens, et elle a un chiffre pour chaque question. Sauf une.", null],
  ["Les agents Lumen", "Employés en uniforme", null, "Un peu partout",
   "Ils posent des relais, mesurent des terrains et répondent poliment qu'ils font leur travail. Le premier que tu croiseras garde une clairière de la Route 1.", null]
 ];
@@ -64,6 +84,8 @@ const IMAGES = {
   "Aurèle Vasseur": { scene: "aurele" }, "Noa Vasseur": { p: ["noa_m", "noa_f"] }, "Hélène Vasseur": { p: ["helene"] }, "Clémence Vasseur": { p: ["clemence"] },
   "Pr Maëlle Tanneur": { p: ["tanneur"] }, "Grand-mère Odile": { p: ["odile"] }, "Bastien": { p: ["bastien"], badge: "silex" }, "Corentin Marek": {},
   "Lise": { p: ["lise"], badge: "saule" }, "Timéo": { p: ["timeo"] }, "Yann et Gwen": { p: ["yann", "gwen"] }, "Mamm Enora": { p: ["conteuse"] }, "Maître Goran": { p: ["goran"] }, "Mathilde Rey": { p: ["mathilde"] },
+  "Marine": { p: ["marine"], badge: "corail" }, "Basile": { p: ["basile"] }, "Matthias Groll": { p: ["matthias"] }, "Maryvonne": { p: ["maryvonne"] }, "Mademoiselle Clarisse": { p: ["clarisse"] }, "Théophraste": { p: ["theophraste"] }, "Célestin Dorval": { p: ["celestin"] },
+  "Anselme Vauquelin": { p: ["vauquelin"] }, "Contrôleuse Ravel": { p: ["ravel"] },
   "Silas Morven": {}, "Livia Kessel": { p: ["livia"] }, "Pia Rovel": { p: ["pia"] }, "Les agents Lumen": { p: ["agent", "technicienne"] }
 };
 const portrait = nom => {
@@ -75,7 +97,7 @@ const portrait = nom => {
 const carte = p => `<article class="fen perso">${portrait(p[0])}<div class="c"><h3>${p[0]}${IMAGES[p[0]]?.badge ? BADGES[IMAGES[p[0]].badge] : ""}</h3><p class="role">${p[1]}</p>
 <dl>${p[2] ? `<div><dt>Âge</dt><dd>${p[2]}</dd></div>` : ""}<div><dt>Où</dt><dd>${p[3]}</dd></div></dl><p>${p[4]}</p>${p[5] ? `<p class="note">${p[5]}</p>` : ""}${p[6] ? `<blockquote>« ${p[6]} »<br><small>${p[7]}</small></blockquote>` : ""}</div></article>`;
 // Toi d'abord, puis les groupes, qui alternent papier et nuit
-const FONDS = { "La famille Vasseur": ["bleue", "toits"], "Les proches": ["", "foret"], "Ville-Saule": ["verte", "toits"], "Ceux qui veillent": ["", "sapins"], "Lumen": ["bleue", ""] };
+const FONDS = { "La famille Vasseur": ["bleue", "toits"], "Les proches": ["", "foret"], "Ville-Saule": ["verte", "toits"], "Ceux qui veillent": ["", "foret"], "Port-Corail": ["verte", "sapins"], "Lumen": ["bleue", ""] };
 const groupes = [["Toi", [["Toi", "Le héros ou l'héroïne de l'aventure", "11 ans", "Bourg-Brume", "Tu choisis ton apparence, ton nom et ton origine : l'enfant de la Brume, de l'arène, de Cendre, de l'expédition ou de Lumen. Elle change ce que les gens savent de toi. Le reste, c'est toi qui l'écris : tes choix nourrissent ta Gloire, ton Savoir et ton Honneur.", null]]]];
 PERSOS.forEach(p => p.length === 1 ? groupes.push([p[0], []]) : groupes[groupes.length - 1][1].push(p));
 IMAGES.Toi = { p: ["heros_m", "heros_f"] };
