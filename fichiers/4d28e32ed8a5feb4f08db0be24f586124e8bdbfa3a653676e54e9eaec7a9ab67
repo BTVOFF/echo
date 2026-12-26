@@ -1,3 +1,10 @@
+# Version 0.8.3 : 26 décembre 2026
+Les Pokémon sauvages reviennent sur la Route 1.
+## Corrections
+- Sur la Route 1, aucun Pokémon sauvage n'apparaissait dans les hautes herbes. C'est réparé, même pour une partie déjà commencée.
+- Dans les hautes herbes des Routes 1 et 2, les rencontres sont environ deux fois plus fréquentes.
+## Bon à savoir
+- Les sauvegardes des versions précédentes restent compatibles.
 # Version 0.8.2 : 25 décembre 2026
 Les intérieurs prennent du relief, et le journal te dit enfin où aller.
 ## Nouveautés
