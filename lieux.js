@@ -11,7 +11,9 @@ const REGION = [
   { id: "silex", nom: "Hameau de Silex", x: 17.8, y: 15.4, img: "vues/jour_forge.png", texte: "Un village de mineurs au fond d'un cirque de pierre. On y mange à la même table, et Bastien y défend l'arène de type Roche.", lien: "silex" },
   { id: "route3", nom: "Route 3", x: 19.9, y: 17.2, img: "vues/v_cor2.png", texte: "La Corniche, puis les Salines : un sémaphore, une épave, un clocher sous la mer et des bassins de sel roses, blancs et bleus.", lien: "route3" },
   { id: "corail", nom: "Port-Corail", x: 22, y: 17.5, img: "vues/v_cplage.png", texte: "La grande ville du bord de mer : sa plage, ses docks, son théâtre. Depuis l'hiver, des gens s'y lèvent la nuit et marchent dans l'eau.", lien: "corail" },
-  { id: "marais", nom: "Marais-Cendre", x: 27.5, y: 14.5, prevu: 1, texte: "Un village sur pilotis, au pied d'un volcan éteint. C'est la prochaine étape, après Port-Corail." },
+  { id: "route4", nom: "Route 4", x: 24, y: 15.5, img: "vues/v_dg4.png", texte: "La Digue et sa vieille locomotive, puis les Tourbières, où la brume est si épaisse qu'on y tourne en rond.", lien: "digue" },
+  { id: "marais", nom: "Marais-Cendre", x: 27.5, y: 14.5, img: "vues/v_mc1.png", texte: "Une ville sur pilotis, au pied d'un volcan. Chaque lanterne y porte un nom, et des gens ont commencé à oublier leurs morts.", lien: "marais" },
+  { id: "cheminee", nom: "Cheminée du Mont Cendre", x: 29.6, y: 11.5, img: "vues/v_ch3.png", texte: "Le cratère du volcan. Il est fermé au public, et bien gardé. Il en sort de la lumière.", lien: "cheminee" },
   { id: "stade", nom: "Arène de Valdoré", x: 28.5, y: 5.5, prevu: 1, texte: "Le vieux stade de l'ancienne Ligue, à l'abandon." },
   { id: "lumen", nom: "Cité Lumen", x: 19, y: 10, prevu: 1, img: "cine/lumen.png", texte: "La grande ville moderne, au bord du Lac de la Saule. Tout y brille, et tout y appartient au Consortium." },
   { id: "givre", nom: "Givrecime", x: 18.5, y: 4.5, prevu: 1, texte: "Un village de haute montagne, sous le glacier." },
@@ -113,6 +115,36 @@ const BATIMENTS = {
     ["hangar", "Le hangar n° 4", "Entrée interdite. Quelque chose y bourdonne tout bas, et ce n'est pas une machine à café.", "i_corail_hangar"],
     ["dockers", "La maison des dockers", "On y joue aux cartes en attendant la fin de la grève. Dans le café, la cuillère tient debout.", "i_corail_dockers"],
     ["basile", "Chez Basile", "Le frère d'Ewen, le pêcheur de Bourg-Brume. Une nuit, il a marché dans l'eau. Il en est revenu.", "i_corail_basile"]
+  ],
+  digue: [
+    ["relais", "Le Relais de la Digue", "De la soupe, du feu et des lits. L'hôtesse soigne ton équipe gratuitement, aussi souvent que tu veux.", "i_marais_relais"],
+    ["gaspard", "La maison de l'éclusier", "Gaspard dort très bien. Il ne sait pas pourquoi une femme lui apporte de la soupe tous les soirs.", "i_marais_gaspard"]
+  ],
+  tourbieres: [
+    ["passeuse", "Chez Bruyère, la passeuse", "Elle connaît les Tourbières par cœur, et elle râle par principe. C'est elle qui a la CS Anti-Brume.", "i_marais_passeuse"]
+  ],
+  marais: [
+    ["centre", "Le Centre Pokémon", "Il soigne ton équipe gratuitement. La porte ne ferme pas, et il y a toujours une lanterne à la fenêtre.", "i_marais_centre"],
+    ["boutique", "La Boutique", "Des Sombre Balls, des Rapide Balls, des Hyper Potions et trois CT.", "i_marais_boutique"],
+    ["arene", "L'arène d'Ysée", "Le Conte, quatrième arène de Valdoré. Sa porte n'a pas de serrure : elle attend la fin d'une histoire.", "../vues/a_ysee"],
+    ["gare", "La gare", "Tous les trains sont annulés. « Tous », c'est Mirabelle, une locomotive en panne sur la Digue.", "i_marais_gare"],
+    ["objets", "Le Bureau des Objets Oubliés", "Monsieur Personne garde les objets que les gens ne savent plus qu'ils ont perdus.", "i_marais_objets"],
+    ["auberge", "L'auberge de la Grenouille Muette", "350 Pokédollars la nuit : ton équipe est soignée. La première fois, Mahalia t'offre une Roche Humide.", "i_marais_auberge"],
+    ["clinique", "La Maison de Repos", "On y entre triste, on en sort content. Personne ne te dit comment. Elle n'ouvre qu'en cours d'histoire.", "i_marais_clinique"],
+    ["herboriste", "L'herboristerie de Sidonie", "Des herbes amères qui soignent bien. Sidonie t'offre trois Poudres Soin.", "i_marais_herboriste"],
+    ["lanternier", "L'atelier d'Oriel", "Il fabrique les lanternes de la ville. Il ne sait plus qui le lui a appris.", "i_marais_lanternier"],
+    ["armand", "Chez Armand", "Un sac de facteur est accroché à l'entrée. Armand ne sait pas à qui il est.", "i_marais_armand"],
+    ["rosemonde", "Chez Rosemonde", "Elle fait toujours trop de soupe, et il y a un petit lit dans la chambre du haut.", "i_marais_rosemonde"],
+    ["irma", "La maison à deux portes", "Une ligne de peinture la coupe en deux, jusque sur la table. Basilide y range les affaires de ses tantes.", "i_marais_irma"],
+    ["veillee", "La Veillée", "Quand quelqu'un meurt, on vient ici, on dit « raconte », et on reste jusqu'à ce que la lanterne prenne.", "i_marais_veillee"],
+    ["conteuse", "Chez Ysée", "La conteuse de Marais-Cendre, et sa Championne. Son apprentie Sorrel apprend à se taire.", "i_marais_conteuse"],
+    ["anguilles", "Aux Anguilles", "Anguille fraîche, anguille d'hier, anguille philosophe. Goûte, et tu repars avec une Boue Noire.", "i_marais_anguilles"],
+    ["lubin", "Chez Lubin", "Un petit garçon qui attend son meilleur ami. C'est une bougie.", "i_marais_lubin"],
+    ["edmee", "Chez Edmée, la tisserande", "Elle défait des lanternes sans savoir pourquoi. Reviens après le cratère : elle te donne un Bandeau.", "i_marais_edmee"],
+    ["ecole", "L'école", "Maîtresse Ariane pose trois questions sur la ville. Sans faute, tu gagnes une Vive Griffe.", "i_marais_ecole"],
+    ["tourbiers", "La maison des tourbiers", "Une cheffe, une équipe et une soupe servie avec une drôle de louche en cuivre.", "i_marais_tourbiers"],
+    ["prosper", "Chez le vieux Prosper", "Soixante ans de tourbe. Il garde un caillou qui le regarde : c'est une Pierre Lune.", "i_marais_prosper"],
+    ["gustave", "Chez Gustave, le géologue", "Le volcan dort depuis mille ans, et le sol est chaud. Gustave, lui, ne dort plus. Reviens après le cratère : il te donne une Pierre Dure.", "i_marais_gustave"]
   ]
 };
 
@@ -135,8 +167,18 @@ const CARTES = {
     tresors: { hyper_potion: "Hyper Potion", super_ball: "3 Super Balls", ct: "CT62 Acrobatie, derrière les petits arbres", rappel: "Rappel", perle: "Perle", eau_mystique: "Pierrallégée", super_repousse: "Super Repousse", elixir: "Élixir" } },
   salines: { cadre: [0, 8, 118, 58], lieux: [[2, 39, "Vers la Corniche"], [62, 46, "L'agent foncier de Lumen"], [87, 41, "Le ponton"], [115, 39, "Vers Port-Corail"]],
     tresors: { sel: "Morceau d’Étoile", hyper_potion: "Hyper Potion", max_repousse: "Repousse Max", ct: "CT46 Larcin", perle: "Grande Perle", super_bonbon: "Super Bonbon", hyper_ball: "2 Hyper Balls", poudre: "Encens Vague", rappel: "Rappel" } },
-  corail: { cadre: [2, 6, 124, 72], lieux: [[4, 39, "Vers les Salines"], [23, 47, "La chaise de Marine"], [62, 44, "L'arbre de corail"], [72, 48, "Le kiosque à musique"], [84, 61, "Le piquet de grève"], [51, 53, "Le ponton de Perig"], [113, 39, "Vers les tourbières (fermé)"]],
+  corail: { cadre: [2, 6, 124, 72], lieux: [[4, 39, "Vers les Salines"], [23, 47, "La chaise de Marine"], [62, 44, "L'arbre de corail"], [72, 48, "Le kiosque à musique"], [84, 61, "Le piquet de grève"], [51, 53, "Le ponton de Perig"], [113, 39, "Vers la Digue"]],
     tresors: { super_bonbon: "Super Bonbon", hyper_ball: "2 Hyper Balls", perle: "Perle", huile: "Huile Max", ct: "CT48 Chant Canon", rappel: "Rappel", pepite: "Pépite" } },
   arene3: { cadre: [11, 3, 32, 82], lieux: [[26, 80, "L'entrée"], [27, 72, "Le sas"], [27, 48, "Les vases communicants"], [27, 26, "La rigole"], [27, 11, "Marine"]],
-    tresors: { ether: "Huile", perle: "Perle", ct: "CT18 Danse Pluie" } }
+    tresors: { ether: "Huile", perle: "Perle", ct: "CT18 Danse Pluie" } },
+  digue: { cadre: [0, 4, 128, 70], lieux: [[2, 39, "Vers Port-Corail"], [50, 43, "Le pont de l'écluse"], [81, 36, "Pia, devant le Relais"], [80, 13, "La halte de Théodule et Mirabelle"], [66, 45, "Petit Colin"], [104, 18, "Un agent de Lumen et ses caisses"], [125, 35, "Vers les Tourbières"]],
+    tresors: { hyper_ball: "2 Hyper Balls", ct: "CT42 Façade", max_repousse: "Repousse Max", perle: "Grande Perle", super_bonbon: "Super Bonbon", hyper_potion: "Hyper Potion", rappel: "Rappel", total_soin: "2 Total Soin", pierre_nuit: "Pierre Nuit" } },
+  tourbieres: { cadre: [0, 8, 128, 72], lieux: [[2, 45, "Vers la Digue"], [30, 60, "La cloche du sud"], [12, 20, "La cloche du nord-ouest"], [30, 23, "La cloche du nord"], [40, 45, "Le mur de brume"], [53, 26, "Le cercle des Conteuses"], [75, 54, "Le feu de camp"], [59, 62, "La petite tombe"], [98, 28, "Un agent de Lumen"], [125, 41, "Vers Marais-Cendre"]],
+    tresors: { hyper_ball: "3 Hyper Balls", ct: "CT85 Dévorêve", super_bonbon: "Super Bonbon", hyper_potion: "2 Hyper Potions", rappel: "Rappel", max_repousse: "Repousse Max", pierre_glace: "Pierre Glace", total_soin: "2 Total Soin", cendre: "Rune Sort" } },
+  marais: { cadre: [4, 12, 124, 84], lieux: [[5, 51, "Vers les Tourbières"], [65, 49, "L'Arbre aux Lanternes"], [24, 28, "Le quai de Mirabelle"], [87, 23, "Le jardin de la Maison de Repos"], [110, 24, "Vers la Cheminée du Mont Cendre"], [60, 90, "Le Jardin des Lanternes"], [121, 88, "Vers Cité Lumen (fermé)"]],
+    tresors: { ct: "CT61 Feu Follet", hyper_ball: "3 Hyper Balls", super_bonbon: "Super Bonbon", hyper_potion: "2 Hyper Potions", total_soin: "2 Total Soin", poussiere: "Poussière Étoile", max_repousse: "Repousse Max", perle: "Grande Perle" } },
+  cheminee: { cadre: [4, 6, 70, 72], lieux: [[38, 75, "L'entrée"], [28, 57, "Premier agent"], [24, 45, "Deuxième agent"], [49, 45, "Troisième agent"], [57, 41, "Quatrième agent"], [58, 38, "Une caisse de soins"], [38, 20, "Le cœur du cratère"]],
+    tresors: { ct: "CT59 Centrifugifle", pierre_feu: "Pierre Feu", hyper_potion: "2 Hyper Potions", super_bonbon: "Super Bonbon", rappel: "2 Rappels", poussiere: "Morceau d’Étoile" } },
+  arene4: { cadre: [10, 3, 38, 83], lieux: [[28, 82, "L'entrée"], [28, 74, "Chapitre un : les questions"], [28, 48, "Chapitre deux : les lampes"], [31, 22, "Chapitre trois : la plume"], [28, 12, "Ysée"]],
+    tresors: { ct: "CT92 Distorsion", total_soin: "2 Total Soin", super_bonbon: "Super Bonbon" } }
 };

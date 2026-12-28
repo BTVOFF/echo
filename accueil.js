@@ -25,12 +25,12 @@ function choisir(i) {
 document.querySelector(".region").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) choisir(+b.dataset.i); });
 choisir(0);
 
-// Seize pièces parmi les soixante-quinze
-const PIECES = [["l_chapelle", "La Chapelle des Absents"], ["l_bains", "Les Bains de la Braise"], ["l_forge", "La forge d'Ulrich"], ["l_salon_the", "Le salon de thé"], ["bourg_phare", "Le phare d'Hélène"], ["l_tour_haut", "La Tour des Murmures"], ["l_chantier", "Le chantier naval"], ["l_maison_brulee", "La maison brûlée"], ["l_maison_conteuse", "Chez Mamm Enora"], ["l_dojo", "Le dojo"], ["silex_cantine", "La cantine de Rosa"], ["l_seuil", "Le Seuil des Géants"], ["corail_theatre", "Le théâtre de la Coquille"], ["corail_aquarium", "L'aquarium de Port-Corail"], ["corail_hotel", "L'Hôtel des Embruns"], ["corail_ferme", "La ferme des vergers"]];
+// Vingt pièces parmi toutes celles du jeu
+const PIECES = [["l_chapelle", "La Chapelle des Absents"], ["l_bains", "Les Bains de la Braise"], ["l_forge", "La forge d'Ulrich"], ["l_salon_the", "Le salon de thé"], ["bourg_phare", "Le phare d'Hélène"], ["l_tour_haut", "La Tour des Murmures"], ["l_chantier", "Le chantier naval"], ["l_maison_brulee", "La maison brûlée"], ["l_maison_conteuse", "Chez Mamm Enora"], ["l_dojo", "Le dojo"], ["silex_cantine", "La cantine de Rosa"], ["l_seuil", "Le Seuil des Géants"], ["corail_theatre", "Le théâtre de la Coquille"], ["corail_aquarium", "L'aquarium de Port-Corail"], ["corail_hotel", "L'Hôtel des Embruns"], ["corail_ferme", "La ferme des vergers"], ["marais_auberge", "La Grenouille Muette"], ["marais_lanternier", "L'atelier d'Oriel"], ["marais_objets_cave", "La cave des Objets Oubliés"], ["marais_veillee", "La Veillée"]];
 $("mosaique").innerHTML = PIECES.map(([f, n]) => `<figure><img src="images/lieux/i_${f}.png" alt="" loading="lazy"><figcaption>${n}</figcaption></figure>`).join("");
 
 // Le jour et la nuit
-const VUES = [["forge", "La forge du Hameau de Silex"], ["tour", "La Tour des Murmures"], ["seuil", "Le Seuil des Géants"], ["chapelle", "La Chapelle des Absents"], ["semaphore", "Le sémaphore de la Corniche"], ["plage", "La plage de Port-Corail"]];
+const VUES = [["forge", "La forge du Hameau de Silex"], ["tour", "La Tour des Murmures"], ["seuil", "Le Seuil des Géants"], ["chapelle", "La Chapelle des Absents"], ["semaphore", "Le sémaphore de la Corniche"], ["plage", "La plage de Port-Corail"], ["relais", "Le Relais de la Digue"], ["conteuses", "Le cercle des Conteuses"], ["marais", "L'Arbre aux Lanternes"]];
 $("jn-choix").innerHTML = VUES.map(([f, n], i) => `<button data-f="${f}"${i ? "" : ' class="choisi"'}>${n}</button>`).join("");
 $("jn-choix").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -48,10 +48,10 @@ $("combats").addEventListener("click", e => {
   $("combat").src = `images/vues/${b.dataset.f}.png`; $("combat").alt = b.textContent + ", en combat";
   $("combats").querySelectorAll("button").forEach(x => x.classList.toggle("choisi", x === b));
 });
-["saule", "silex", "corail"].forEach(b => { document.querySelector(".badge-" + b).innerHTML = BADGES[b]; });
+["saule", "silex", "corail", "brume"].forEach(b => { document.querySelector(".badge-" + b).innerHTML = BADGES[b]; });
 
 // Les Pokémon
 const especes = JEU.regions[0].especes;
 [722, 653, 728].forEach(n => { $("s" + n).innerHTML = especes.find(e => e.n === n).types.map(type).join(""); });
-const vus = new Map([...JEU.sauvages, ...JEU.sauvages2, ...JEU.sauvages3, ...JEU.sauv_vergers, ...JEU.sauv_cascades, ...JEU.sauv_route3, ...JEU.sauv_salines, ...JEU.peche.flatMap(p => [...p.especes, ...p.grosses])].map(s => [s.n, s.nom]));
+const vus = new Map([...JEU.sauvages, ...JEU.sauvages2, ...JEU.sauvages3, ...JEU.sauv_vergers, ...JEU.sauv_cascades, ...JEU.sauv_route3, ...JEU.sauv_salines, ...JEU.sauv_digue, ...JEU.sauv_tourbieres, ...JEU.sauv_cheminee, ...JEU.peche.flatMap(p => [...p.especes, ...p.grosses])].map(s => [s.n, s.nom]));
 $("nuee").innerHTML = [...vus].map(([n, nom]) => `<span>${icone(n, true)}${nom}</span>`).join("");

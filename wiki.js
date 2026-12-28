@@ -6,16 +6,16 @@ const val = JEU.regions[0];
 JEU.grottes.forEach(d => { if (d.nom === "Lumen") { d.nom = "Garde Lumen"; d.classe = "Consortium Lumen"; } });
 
 // --- les objets : l'icône du jeu devant le nom (donnees_site.rb cherche ici les noms écrits entre guillemets)
-const CACHES = ["Potion", "Poké Ball", "Antidote", "Super Potion", "Super Ball", "Huile", "Rappel", "Pierre Plante", "Fer", "Perle", "Guérison", "Morceau d’Étoile", "Corde Sortie", "Super Bonbon", "Baie Oran", "Filet Ball", "Encens Fleur", "Encens Vague", "Miel", "Poudre Claire", "Pierre Eau", "Super Repousse", "Repousse Max", "Hyper Potion", "Hyper Ball", "Perle", "Grande Perle", "Pierrallégée", "Élixir", "Huile Max", "Pépite"];
+const CACHES = ["Potion", "Poké Ball", "Antidote", "Super Potion", "Super Ball", "Huile", "Rappel", "Pierre Plante", "Fer", "Perle", "Guérison", "Morceau d’Étoile", "Corde Sortie", "Super Bonbon", "Baie Oran", "Filet Ball", "Encens Fleur", "Encens Vague", "Miel", "Poudre Claire", "Pierre Eau", "Super Repousse", "Repousse Max", "Hyper Potion", "Hyper Ball", "Perle", "Grande Perle", "Pierrallégée", "Élixir", "Huile Max", "Pépite", "Total Soin", "Pierre Nuit", "Pierre Glace", "Pierre Feu", "Rune Sort", "Poussière Étoile"];
 const image = nom => { const k = JEU.icones[nom] || JEU.icones[nom.replace("'", "’")]; return k ? `<img class="obj" src="images/objets/${k}.png" alt="">` : ""; };
 tous("[data-objet]", e => e.insertAdjacentHTML("afterbegin", image(e.dataset.objet)));
 tous("[data-badge]", e => { e.innerHTML = BADGES[e.dataset.badge]; });
-const objet = t => image(/^C[ST]\d+/.test(t) ? t.slice(0, 4) : t.split(",")[0].replace(/^\d+ /, "").replace(/Balls$/, "Ball"));
+const objet = t => image(/^C[ST]\d+/.test(t) ? t.slice(0, 4) : t.split(",")[0].replace(/^\d+ /, "").replace(/(Ball|Potion|Rappel)s$/, "$1"));
 
 // --- les cartes annotées (une case = 16 pixels)
 const repere = (c, x, y, sorte, texte, titre, lien) => `<${lien ? "a" : "span"} class="rep ${sorte}"${lien ? ` href="#${lien}"` : ""} title="${echappe(titre)}" style="left:${(x + .5 - c[0]) / c[2] * 100}%;top:${(y + .5 - c[1]) / c[3] * 100}%">${texte}</${lien ? "a" : "span"}>`;
 const placer = { route1: d => JEU.plans.route1.dresseurs[simple(d.nom)], route2: (d, i) => Object.values(JEU.plans.route2.dresseurs)[i], grottes: (d, i) => Object.values(JEU.plans.grottes.dresseurs)[i] };
-["vergers", "cascades", "route3", "salines", "arene3"].forEach(k => { placer[k] = (d, i) => Object.values(JEU.plans[k].dresseurs)[i]; });
+["vergers", "cascades", "route3", "salines", "arene3", "digue", "tourbieres", "arene4"].forEach(k => { placer[k] = (d, i) => Object.values(JEU.plans[k].dresseurs)[i]; });
 tous("[data-carte]", e => {
   const k = e.dataset.carte, c = CARTES[k], plan = JEU.plans[k] || {}, bats = BATIMENTS[k], dr = placer[k] && JEU[k], caches = k === "saule" ? JEU.plans.piquets.map(p => [p, "Un piquet du jardinier"]) : Object.entries(c.tresors || {}).map(([o, t]) => [plan.objets[o], t]);
   let h = "";
@@ -44,7 +44,9 @@ $("region").innerHTML = `<img src="images/cartes/valdore.png" alt="Carte de Vald
 $("region").insertAdjacentHTML("afterend", `<div class="lots lieux">${REGION.filter(l => l.lien).map((l, i) => `<a class="lot" href="#${l.lien}"><span class="rep">${i + 1}</span><h4>${l.nom}</h4><p>${l.texte}</p></a>`).join("")}</div>`);
 
 // --- les bâtiments, les Pokémon, les dresseurs
-tous("[data-bats]", e => { const k = e.dataset.bats; e.innerHTML = BATIMENTS[k].map(([cle, nom, texte, img], i) => `<article class="bat" id="${k}-${cle}"><div class="im"><img src="images/lieux/${img}.png" alt="L'intérieur : ${echappe(nom)}" loading="lazy"><img class="fac" src="images/lieux/${k}_${cle}.png" alt="" loading="lazy"></div><h4><span>${i + 1}</span>${nom}</h4><p>${texte}</p></article>`).join(""); });
+const etages = img => { const l = [["_haut", "À l'étage"], ["_cave", "À la cave"]].filter(([s]) => ETAGES.includes(img + s)); return l.length ? `<div class="niv"><button type="button" data-i="${img}" aria-pressed="true">En bas</button>${l.map(([s, n]) => `<button type="button" data-i="${img + s}" aria-pressed="false">${n}</button>`).join("")}</div>` : ""; };
+document.addEventListener("click", e => { const b = e.target.closest(".niv button"); if (!b) return; b.closest(".bat").querySelector(".im img").src = `images/lieux/${b.dataset.i}.png`; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+tous("[data-bats]", e => { const k = e.dataset.bats; e.innerHTML = BATIMENTS[k].map(([cle, nom, texte, img], i) => `<article class="bat" id="${k}-${cle}"><div class="im"><img src="images/lieux/${img}.png" alt="L'intérieur : ${echappe(nom)}" loading="lazy"><img class="fac" src="images/lieux/${k}_${cle}.png" alt="" loading="lazy"></div>${etages(img)}<h4><span>${i + 1}</span>${nom}</h4><p>${texte}</p></article>`).join(""); });
 const carteSauvage = fond => s => `<article class="pk ${fond || ""}"><div class="f"><img src="images/pokemon/${s.n}.png" alt="" loading="lazy"></div><h4>${s.nom}</h4>${s.types ? s.types.map(type).join(" ") : ""}<p>Niveaux ${s.min} à ${s.max}</p>${s.rare === undefined ? "" : s.rare ? `<p class="rare">Rare</p>` : `<p>Courant</p>`}</article>`;
 tous("[data-sauv]", e => { e.innerHTML = JEU[e.dataset.sauv].map(carteSauvage(e.dataset.fond)).join(""); });
 tous("[data-dress]", e => { const k = e.dataset.dress; e.innerHTML = JEU[k].map((d, i) => `<article class="dr" id="${k}-d${i + 1}"><img src="images/persos/${d.image}.png" alt="" loading="lazy"><div><h4>${placer[k] ? `<span class="n">${i + 1}</span>` : ""}${d.nom}<small>${d.classe}</small></h4><ul>${d.equipe.map(p => `<li>${icone(p.n)}${p.nom}<b>N. ${p.niveau}</b></li>`).join("")}</ul></div></article>`).join(""); });
@@ -53,15 +55,16 @@ $("peche-t").innerHTML = JEU.peche.map(p => `<h3>${p.lieu}</h3><div class="sauv"
 const CHAMPIONS = {
   lise: { nom: "Lise", c: "--c1:#2f7a3c;--c2:#174a2a", texte: "Elle endort, paralyse et draine. Garde de quoi soigner les statuts, et viens avec plusieurs Pokémon proches du niveau 18 : un seul ne suffira pas." },
   bastien: { nom: "Bastien", c: "--c1:#8a6a45;--c2:#46352a", texte: "Une équipe lente et très solide. Viens avec plusieurs Pokémon proches du niveau 24." },
-  marine: { nom: "Marine", c: "--c1:#2f7fb8;--c2:#173a6b", texte: "Elle endort, fait tomber la pluie et finit avec un Aquali de niveau 30. Garde de quoi réveiller ton équipe, et viens avec plusieurs Pokémon proches du niveau 29." }
+  marine: { nom: "Marine", c: "--c1:#2f7fb8;--c2:#173a6b", texte: "Elle endort, fait tomber la pluie et finit avec un Aquali de niveau 30. Garde de quoi réveiller ton équipe, et viens avec plusieurs Pokémon proches du niveau 29." },
+  ysee: { nom: "Ysée", c: "--c1:#7a4fa8;--c2:#33205a", texte: "Elle embrouille, brûle et prend son temps, comme dans ses contes. Son Lugulabre frappe très fort. Viens avec plusieurs Pokémon proches du niveau 35, et de quoi soigner les brûlures." }
 };
 tous("[data-champ]", e => { const k = e.dataset.champ, c = CHAMPIONS[k]; e.innerHTML = `<article class="champ" style="${c.c}"><div class="po"><img src="images/persos/${k}.png" alt="${c.nom}"></div><div class="in"><h4>${c.nom}</h4><p>${c.texte}</p><div class="eq">${JEU[k].map(p => `<div><img src="images/pokemon/${p.n}.png" alt="">${p.nom}<b>N. ${p.niveau}</b></div>`).join("")}</div></div></article>`; });
 $("lys").innerHTML = [1, 0, 1, 0, 1, 0, 1, 0, 1].map(o => `<span${o ? ' class="oui"' : ""}>${o ? `<svg viewBox="0 0 44 44"><g fill="#fff" stroke="#b46a9a" stroke-width="2"><path d="M22 22C14 14 16 5 22 3 28 5 30 14 22 22Z"/><path d="M22 22C11 23 4 17 4 11 11 9 19 13 22 22Z"/><path d="M22 22C33 23 40 17 40 11 33 9 25 13 22 22Z"/><path d="M22 22C16 32 19 39 22 41 25 39 28 32 22 22Z"/></g><circle cx="22" cy="22" r="4" fill="#f2c832"/></svg>` : ""}</span>`).join("");
-$("plafonds").innerHTML = [...val.plafonds.map((n, i) => [n, i ? `${i} badge${i > 1 ? "s" : ""}` : "Au départ", i < 4]), [val.final, "Ligue gagnée"]].map(([n, t, ici]) => `<div${ici ? ' class="ici"' : ""} style="--k:${(n / val.final).toFixed(3)}"><i></i><b>${n}</b><span>${t}</span></div>`).join("");
+$("plafonds").innerHTML = [...val.plafonds.map((n, i) => [n, i ? `${i} badge${i > 1 ? "s" : ""}` : "Au départ", i < 5]), [val.final, "Ligue gagnée"]].map(([n, t, ici]) => `<div${ici ? ' class="ici"' : ""} style="--k:${(n / val.final).toFixed(3)}"><i></i><b>${n}</b><span>${t}</span></div>`).join("");
 $("ct-t").innerHTML = JEU.ct.map(c => `<article class="lot"><i>${image(c.objet)}</i><h4>${c.objet} ${c.capacite}</h4><small>${c.lieu}</small></article>`).join("");
 
 // --- le Pokédex
-const vus = new Set([...JEU.sauvages, ...JEU.sauvages2, ...JEU.sauvages3, ...JEU.sauv_vergers, ...JEU.sauv_cascades, ...JEU.sauv_route3, ...JEU.sauv_salines, ...JEU.peche.flatMap(p => [...p.especes, ...p.grosses])].map(s => s.n));
+const vus = new Set([...JEU.sauvages, ...JEU.sauvages2, ...JEU.sauvages3, ...JEU.sauv_vergers, ...JEU.sauv_cascades, ...JEU.sauv_route3, ...JEU.sauv_salines, ...JEU.sauv_digue, ...JEU.sauv_tourbieres, ...JEU.sauv_cheminee, ...JEU.peche.flatMap(p => [...p.especes, ...p.grosses])].map(s => s.n));
 $("d-region").innerHTML = JEU.regions.map((r, i) => `<option value="${i}">${r.nom}</option>`).join("");
 $("d-type").innerHTML = "<option value=''>Tous</option>" + [...new Set([...types.values()].flat())].sort((a, b) => a.localeCompare(b, "fr")).map(t => `<option>${t}</option>`).join("");
 function dex() {
@@ -96,7 +99,7 @@ chaps.forEach(c => {
   c.querySelectorAll("h4").forEach(h => { const f = h.closest("[id]"), t = [...h.childNodes].filter(x => x.nodeType === 3 || x.nodeName === "BR").map(x => x.textContent).join("").trim(); if (t) index.push([t, titre(c), "#" + (f ? f.id : c.id), 1]); });
   c.querySelectorAll("details.sol > summary").forEach(s => index.push([s.textContent, titre(c), "#" + c.id, 2]));
 });
-Object.entries({ route1: "route1", route2: "route2", grottes: "grottes", villes: "saule", arene: "arene", arene2: "arene2", vergers: "vergers", cascades: "cascades", route3: "route3", salines: "salines", arene3: "arene3" }).forEach(([k, c]) => JEU[k].forEach((d, i) => d.equipe.forEach(p => index.push([p.nom, `Équipe de ${d.nom}, ${titre($(c))}`, `#${k}-d${i + 1}`, 3]))));
+Object.entries({ route1: "route1", route2: "route2", grottes: "grottes", villes: "saule", arene: "arene", arene2: "arene2", vergers: "vergers", cascades: "cascades", route3: "route3", salines: "salines", arene3: "arene3", digue: "digue", tourbieres: "tourbieres", arene4: "arene4" }).forEach(([k, c]) => JEU[k].forEach((d, i) => d.equipe.forEach(p => index.push([p.nom, `Équipe de ${d.nom}, ${titre($(c))}`, `#${k}-d${i + 1}`, 3]))));
 JEU.regions.forEach((r, i) => r.especes.forEach(e => index.push([e.nom, `Pokédex de ${r.nom}`, "#dex", 4, i])));
 Object.entries(CARTES).forEach(([k, c]) => Object.values(c.tresors || {}).forEach(t => index.push([t, `Objet caché, ${titre($(k))}`, "#" + k, 2])));
 index.forEach(x => { x.cle = simple(x[0]); });

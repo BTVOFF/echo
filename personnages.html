@@ -65,9 +65,28 @@
   "Un vieil homme timide, qui parle comme on envoie un télégramme. Stop. Tous les jours, à six heures, il s'assoit sur le même banc. Stop.", null],
  ["Célestin Dorval", "Directeur du Gala", null, "Théâtre de la Coquille",
   "Grandiose, même pour demander le sel. Il prépare le premier Gala de Port-Corail pour la septième année de suite. Il lui manque un numéro.", null],
+ ["Marais-Cendre"],
+ ["Ysée", "Championne de type Spectre", "61 ans", "L'Arbre aux Lanternes",
+  "La conteuse de Marais-Cendre. Elle parle lentement, elle se moque de la mort et elle a horreur qu'on lui dise « ça va passer ». Un matin, elle a commencé son plus beau conte devant les enfants, et elle n'en a pas retrouvé la fin.", null],
+ ["Bruyère", "Passeuse de brume", null, "Les Tourbières",
+  "Elle râle par principe et connaît chaque ponton par son prénom. La brume, elle ne la chasse pas : elle lui demande de se pousser.", null],
+ ["Rosemonde", "Celle qui fait trop de soupe", null, "Marais-Cendre",
+  "Tous les soirs, elle porte un bol à un voisin, sur la Digue. Tous les soirs, elle pleure en rentrant. Elle dit que c'est le vent.", null],
+ ["Gaspard", "Éclusier", null, "La Digue",
+  "Il dort très bien. Il ne comprend pas pourquoi une femme lui apporte de la soupe, ni pourquoi il n'ose pas lui demander.", null],
+ ["Théodule", "Mécanicien", null, "La halte de la Digue",
+  "Il a construit Mirabelle, une locomotive, et il ne sait plus comment elle marche. Il ne la quitte plus.", null],
+ ["Monsieur Personne", "Gardien des objets oubliés", null, "Marais-Cendre",
+  "Il garde ce que les gens ne savent plus avoir perdu. Il range tout, il note tout, et il n'a pas de prénom à te donner.", null],
+ ["Lubin", "Le petit garçon à la bougie", null, "Marais-Cendre",
+  "Il a perdu son meilleur ami dans la brume. Son meilleur ami est petit, tiède, et il s'éteint quand on l'oublie.", null],
+ ["Édouard Rovel", "Le père de Pia", null, "La Maison de Repos",
+  "Un homme très doux, qui répare des choses qui ne sont pas cassées. Il a envoyé une lettre à sa fille. Elle n'y a rien compris.", null],
+ ["Le docteur Faucheux", "Directeur de la Maison de Repos", null, "Marais-Cendre",
+  "Tout le monde le trouve gentil, et il l'est. Il promet que tu ne souffriras plus. Il ne dit pas ce qu'il garde en échange.", null],
  ["Lumen"],
  ["Silas Morven", "Directeur du Consortium Lumen", "50 ans", "Cité Lumen",
-  "L'homme qui a remis la lumière à Valdoré, ou celui qui l'a achetée, selon la personne qui te répond. Il croit sincèrement agir pour le bien de tous. Il n'apparaît pas encore dans la version actuelle.", null],
+  "L'homme qui a remis la lumière à Valdoré, ou celui qui l'a achetée, selon la personne qui te répond. Il croit sincèrement agir pour le bien de tous. Il est toujours poli, surtout quand il a tort.", null],
  ["Livia Kessel", "Cheffe de la sécurité du Consortium", "35 ans", "Cité Lumen",
   "Fille du chef du Syndicat Cendre, l'organisation qu'Aurèle a fait tomber quand il avait onze ans. Elle dit ne jamais se déplacer elle-même. Méfie-toi si tu la croises.", null],
  ["Pia Rovel", "Ta deuxième rivale", "10 ans", "Route 2",
@@ -85,8 +104,9 @@ const IMAGES = {
   "Pr Maëlle Tanneur": { p: ["tanneur"] }, "Grand-mère Odile": { p: ["odile"] }, "Bastien": { p: ["bastien"], badge: "silex" }, "Corentin Marek": {},
   "Lise": { p: ["lise"], badge: "saule" }, "Timéo": { p: ["timeo"] }, "Yann et Gwen": { p: ["yann", "gwen"] }, "Mamm Enora": { p: ["conteuse"] }, "Maître Goran": { p: ["goran"] }, "Mathilde Rey": { p: ["mathilde"] },
   "Marine": { p: ["marine"], badge: "corail" }, "Basile": { p: ["basile"] }, "Matthias Groll": { p: ["matthias"] }, "Maryvonne": { p: ["maryvonne"] }, "Mademoiselle Clarisse": { p: ["clarisse"] }, "Théophraste": { p: ["theophraste"] }, "Célestin Dorval": { p: ["celestin"] },
+  "Ysée": { p: ["ysee"], badge: "brume" }, "Bruyère": { p: ["aubepine"] }, "Rosemonde": { p: ["rosemonde"] }, "Gaspard": { p: ["gaspard"] }, "Théodule": { p: ["chef"] }, "Monsieur Personne": { p: ["personne"] }, "Lubin": { p: ["lubin"] }, "Édouard Rovel": { p: ["etienne"] }, "Le docteur Faucheux": { p: ["faucheux"] },
   "Anselme Vauquelin": { p: ["vauquelin"] }, "Contrôleuse Ravel": { p: ["ravel"] },
-  "Silas Morven": {}, "Livia Kessel": { p: ["livia"] }, "Pia Rovel": { p: ["pia"] }, "Les agents Lumen": { p: ["agent", "technicienne"] }
+  "Silas Morven": { p: ["morven"] }, "Livia Kessel": { p: ["livia"] }, "Pia Rovel": { p: ["pia"] }, "Les agents Lumen": { p: ["agent", "technicienne"] }
 };
 const portrait = nom => {
   const i = IMAGES[nom] || {};
@@ -94,10 +114,10 @@ const portrait = nom => {
   if (!i.p) return `<div class="port absent"><div class="inconnu" aria-hidden="true">?</div><span>Pas encore dans le jeu</span></div>`;
   return `<div class="port">${i.p.length > 1 ? `<div class="paire">${i.p.map(x => `<img src="images/persos/${x}.png" alt="">`).join("")}</div>` : `<img src="images/persos/${i.p[0]}.png" alt="">`}<div class="pas" aria-hidden="true">${i.p.map(marcheur).join("")}</div></div>`;
 };
-const carte = p => `<article class="fen perso">${portrait(p[0])}<div class="c"><h3>${p[0]}${IMAGES[p[0]]?.badge ? BADGES[IMAGES[p[0]].badge] : ""}</h3><p class="role">${p[1]}</p>
+const carte = p => `<article class="fen perso">${portrait(p[0])}<div class="c"><h3>${p[0]}${IMAGES[p[0]]?.badge ? BADGES[IMAGES[p[0]].badge] : ""}</h3><p class="role">${p[1]}</p>
 <dl>${p[2] ? `<div><dt>Âge</dt><dd>${p[2]}</dd></div>` : ""}<div><dt>Où</dt><dd>${p[3]}</dd></div></dl><p>${p[4]}</p>${p[5] ? `<p class="note">${p[5]}</p>` : ""}${p[6] ? `<blockquote>« ${p[6]} »<br><small>${p[7]}</small></blockquote>` : ""}</div></article>`;
 // Toi d'abord, puis les groupes, qui alternent papier et nuit
-const FONDS = { "La famille Vasseur": ["bleue", "toits"], "Les proches": ["", "foret"], "Ville-Saule": ["verte", "toits"], "Ceux qui veillent": ["", "foret"], "Port-Corail": ["verte", "sapins"], "Lumen": ["bleue", ""] };
+const FONDS = { "La famille Vasseur": ["bleue", "toits"], "Les proches": ["", "foret"], "Ville-Saule": ["verte", "toits"], "Ceux qui veillent": ["", "foret"], "Port-Corail": ["verte", "sapins"], "Marais-Cendre": ["", "toits"], "Lumen": ["bleue", ""] };
 const groupes = [["Toi", [["Toi", "Le héros ou l'héroïne de l'aventure", "11 ans", "Bourg-Brume", "Tu choisis ton apparence, ton nom et ton origine : l'enfant de la Brume, de l'arène, de Cendre, de l'expédition ou de Lumen. Elle change ce que les gens savent de toi. Le reste, c'est toi qui l'écris : tes choix nourrissent ta Gloire, ton Savoir et ton Honneur.", null]]]];
 PERSOS.forEach(p => p.length === 1 ? groupes.push([p[0], []]) : groupes[groupes.length - 1][1].push(p));
 IMAGES.Toi = { p: ["heros_m", "heros_f"] };
