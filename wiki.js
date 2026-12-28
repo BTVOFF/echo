@@ -121,3 +121,6 @@ $("trouves").addEventListener("click", e => {
 });
 document.addEventListener("click", e => { if (!e.target.closest(".cherche")) $("trouves").hidden = true; });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("trouves").hidden = true; });
+
+// L'empreinte du launcher vient de la liste signée des fichiers : elle suit toujours la version en ligne
+if (!LOCAL) fetch("manifeste.json").then(r => r.json()).then(m => { const e = document.getElementById("empreinte"); e.querySelector("code").textContent = m.launcher; e.hidden = false; }).catch(() => {});
