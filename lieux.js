@@ -14,12 +14,17 @@ const REGION = [
   { id: "route4", nom: "Route 4", x: 24, y: 15.5, img: "vues/v_dg4.png", texte: "La Digue et sa vieille locomotive, puis les Tourbières, où la brume est si épaisse qu'on y tourne en rond.", lien: "digue" },
   { id: "marais", nom: "Marais-Cendre", x: 27.5, y: 14.5, img: "vues/v_mc1.png", texte: "Une ville sur pilotis, au pied d'un volcan. Chaque lanterne y porte un nom, et des gens ont commencé à oublier leurs morts.", lien: "marais" },
   { id: "cheminee", nom: "Cheminée du Mont Cendre", x: 29.6, y: 11.5, img: "vues/v_ch3.png", texte: "Le cratère du volcan. Il est fermé au public, et bien gardé. Il en sort de la lumière.", lien: "cheminee" },
-  { id: "stade", nom: "Arène de Valdoré", x: 28.5, y: 5.5, prevu: 1, texte: "Le vieux stade de l'ancienne Ligue, à l'abandon." },
-  { id: "lumen", nom: "Cité Lumen", x: 19, y: 10, prevu: 1, img: "cine/lumen.png", texte: "La grande ville moderne, au bord du Lac de la Saule. Tout y brille, et tout y appartient au Consortium." },
-  { id: "givre", nom: "Givrecime", x: 18.5, y: 4.5, prevu: 1, texte: "Un village de haute montagne, sous le glacier." },
-  { id: "haut", nom: "Haut-Écho", x: 11.5, y: 5.5, prevu: 1, texte: "Le dernier village avant le sommet." },
-  { id: "mont", nom: "Mont Écho", x: 7, y: 9, prevu: 1, img: "cine/ascension.png", texte: "La montagne où Aurèle a disparu. Depuis, elle parle." },
-  { id: "ligue", nom: "Cité de la Ligue", x: 4.5, y: 3, prevu: 1, texte: "La ville du Grand Tournoi, sur son cap. Celui qui le gagne devient Champion de Valdoré." }
+  { id: "route5", nom: "Route 5", x: 23.6, y: 11.6, img: "vues/v_cp1.png", texte: "La Voie Ferrée et sa gare oubliée, puis le Champ des Pylônes : un Pokémon est retenu au pied de chaque pylône.", lien: "voie" },
+  { id: "lumen", nom: "Cité Lumen", x: 19, y: 10, img: "vues/v_lu2.png", texte: "La grande ville du Consortium. La lumière n'y baisse jamais, et plus personne n'y dort. Volta y tient l'arène de type Électrik.", lien: "lumen" },
+  { id: "falaises", nom: "Route des Falaises", x: 25.4, y: 8.5, img: "vues/v_cv4.png", texte: "La Haute Corniche, puis le Cap des Vents : de la bruyère, trois moulins, et des troupeaux entiers qui fuient vers le sud.", lien: "falaises" },
+  { id: "stade", nom: "Le Vieux-Stade", x: 28.5, y: 5.5, img: "vues/v_st2.png", texte: "L'ancien stade de la Ligue. Des familles s'y sont installées, et la pelouse est tondue tous les matins. Kenzo y tient l'arène de type Combat.", lien: "stade" },
+  { id: "route6", nom: "Route 6", x: 24.5, y: 3.6, img: "vues/v_pb4.png", texte: "Le Col des Sapins, puis le Plateau Blanc : la neige, un lac gelé, et une grotte dans le glacier.", lien: "col" },
+  { id: "givre", nom: "Givrecime", x: 18.5, y: 4.5, img: "vues/v_gi1.png", texte: "Une ville de neige sous un glacier qui avance de douze centimètres par an. Nell y tient l'arène de type Glace.", lien: "givre" },
+  { id: "route7", nom: "Route 7", x: 15.2, y: 4.8, img: "vues/v_al3.png", texte: "La Crête et ses rafales, puis les Alpages Suspendus : de l'herbe et des fleurs, en plein mois de décembre.", lien: "crete" },
+  { id: "haut", nom: "Haut-Écho", x: 11.5, y: 5.5, img: "vues/v_he1.png", texte: "Le dernier village avant le sommet. On y parle tout bas. Corentin y tient la huitième arène, de type Dragon.", lien: "haut" },
+  { id: "mont", nom: "Mont Écho", x: 7, y: 9, img: "vues/v_or1.png", texte: "La montagne où Aurèle a disparu. Des gouffres de brume, des orgues de pierre, un lac noir, et le Pilier tout en haut.", lien: "oreille" },
+  { id: "victoire", nom: "Voie Victoire", x: 8.4, y: 3.5, img: "vues/v_vo8.png", texte: "Huit portes, huit badges, huit épreuves. Personne n'y est passé depuis vingt ans.", lien: "victoire" },
+  { id: "ligue", nom: "Cité de la Ligue", x: 4.5, y: 3, img: "vues/v_ci1.png", texte: "La ville du Grand Tournoi, sur son cap : quatre stades, un Colisée, et la Tour des Quatre. Celui qui gagne devient Champion de Valdoré.", lien: "cite" }
 ];
 
 // Les bâtiments : [clé du plan, nom, texte, image de l'intérieur]

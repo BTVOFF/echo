@@ -5,7 +5,7 @@
 <title>Écho : La Saga des Cinq Piliers</title>
 <meta name="description" content="Un jeu de fans gratuit créé par BTV, en cours de développement. Il y a vingt ans, le plus grand dresseur d'Aster a gravi le Mont Écho. Depuis, la montagne parle.">
 <meta property="og:title" content="Écho : La Saga des Cinq Piliers"><meta property="og:type" content="website"><meta property="og:url" content="https://btvoff.github.io/echo/">
-<meta property="og:description" content="Il y a vingt ans, le plus grand dresseur d'Aster a gravi le Mont Écho. Depuis, la montagne parle. Jeu de fans gratuit, en cours de développement, jouable jusqu'au quatrième badge.">
+<meta property="og:description" content="Il y a vingt ans, le plus grand dresseur d'Aster a gravi le Mont Écho. Depuis, la montagne parle. Jeu de fans gratuit, en cours de développement, jouable jusqu'à la fin de la Ligue de Valdoré.">
 <meta property="og:image" content="https://btvoff.github.io/echo/images/partage.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#b22a2f">
 <link rel="icon" href="images/icone.png"><link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +18,7 @@
     <p class="btv">Créé par BTV</p>
     <p>Il y a vingt ans, le plus grand dresseur d'Aster a gravi le Mont Écho. On ne l'a jamais revu. Depuis, la montagne parle.</p>
     <div class="actions"><a class="bouton telecharger" id="telecharger" href="Echo.exe">Télécharger pour Windows</a><a class="bouton bleu" href="wiki.html">Ouvrir le wiki</a><a class="bouton violet discord">Rejoindre le Discord</a></div>
-    <span class="etat">Jeu en cours de développement. Version <span class="version">0.10</span>, jouable jusqu'au 4e badge</span>
+    <span class="etat">Jeu en cours de développement. Version <span class="version">0.11</span>, jouable jusqu'à la fin de la Ligue</span>
   </div>
 </section>
 
@@ -42,7 +42,7 @@
 
 <section class="bande" id="valdore">
   <h2>Valdoré, ta région</h2>
-  <p class="intro">Des côtes de brume, des forêts d'automne, des mines abandonnées, une plage au soleil, une ville sur pilotis et une montagne qui résonne. Choisis un lieu sur la carte.</p>
+  <p class="intro">Des côtes de brume, des forêts d'automne, des mines abandonnées, une plage au soleil, une ville qui n'éteint jamais, un glacier et une montagne qui résonne. Choisis un lieu sur la carte.</p>
   <div class="region">
     <div><div class="plan"><img src="images/cartes/valdore.png" alt="Carte de Valdoré, de Bourg-Brume au bord de la mer jusqu'à la Cité de la Ligue, tout au nord" width="256" height="168"><div id="reperes"></div></div>
     <div class="puces" id="puces"></div></div>
@@ -53,7 +53,7 @@
 
 <section class="bande bleue" id="lieux">
   <h2>On peut entrer partout</h2>
-  <p class="intro">Dix-neuf bâtiments à Bourg-Brume, dix-neuf à Ville-Saule, quatorze au Hameau de Silex, dix-neuf à Port-Corail, vingt et un à Marais-Cendre, et même des fermes et des moulins sur les routes. Tous s'ouvrent. La moitié ont un étage, un grenier ou une cave, et chacun a son décor, ses habitants et ses secrets.</p>
+  <p class="intro">Dix villes et villages, près de deux cents bâtiments, et même des fermes, des moulins et des refuges sur les routes. Tous s'ouvrent. La plupart ont un étage, un grenier ou une cave, et chacun a son décor, ses habitants et ses secrets.</p>
   <div class="mosa" id="mosaique"></div>
   <div class="bord toits"></div>
 </section>
@@ -79,9 +79,15 @@
       <article class="chef" style="--c1:#2f7a3c;--c2:#174a2a"><div class="p"><img src="images/persos/lise.png" alt="Lise"></div><div class="d"><h3>Lise</h3><p>Type Plante, à Ville-Saule. Elle apprend à perdre comme on taille un rosier : on coupe, et ça repousse plus fort.</p><div class="b"><span class="badge-saule"></span>Badge Saule</div></div></article>
       <article class="chef" style="--c1:#8a6a45;--c2:#46352a"><div class="p"><img src="images/persos/bastien.png" alt="Bastien"></div><div class="d"><h3>Bastien</h3><p>Type Roche, au Hameau de Silex. Il propose toujours à boire avant de se battre. Il ne retient pas ses coups pour autant.</p><div class="b"><span class="badge-silex"></span>Badge Silex</div></div></article>
       <article class="chef" style="--c1:#2f7fb8;--c2:#173a6b"><div class="p"><img src="images/persos/marine.png" alt="Marine"></div><div class="d"><h3>Marine</h3><p>Type Eau, à Port-Corail. Elle a fermé son arène depuis l'hiver : la nuit, elle surveille la plage, et elle dort deux heures.</p><div class="b"><span class="badge-corail"></span>Badge Corail</div></div></article>
-      <article class="chef" style="--c1:#7a4fa8;--c2:#33205a"><div class="p"><img src="images/persos/ysee.png" alt="Ysée"></div><div class="d"><h3>Ysée</h3><p>Type Spectre, à Marais-Cendre. Elle raconte les morts pour que leurs lanternes restent allumées. Elle a perdu la fin de son plus beau conte.</p><div class="b"><span class="badge-brume"></span>Badge Brume</div></div></article>
-      <p>Avant chaque Champion, sept dresseurs et trois énigmes : des haies à ouvrir, des wagonnets à pousser, des bassins à vider, des flammes à porter de lampe en lampe.</p>
     </div>
+  </div>
+  <div class="fiches autres">
+      <article class="chef" style="--c1:#7a4fa8;--c2:#33205a"><div class="p"><img src="images/persos/ysee.png" alt="Ysée"></div><div class="d"><h3>Ysée</h3><p>Type Spectre, à Marais-Cendre. Elle raconte les morts pour que leurs lanternes restent allumées. Elle a perdu la fin de son plus beau conte.</p><div class="b"><span class="badge-brume"></span>Badge Brume</div></div></article>
+      <article class="chef" style="--c1:#c9971c;--c2:#5f3f0a"><div class="p"><img src="images/persos/volta.png" alt="Volta"></div><div class="d"><h3>Volta</h3><p>Type Électrik, à Cité Lumen. Elle a dessiné tout le réseau de la ville. Elle ne donne pas les clés à quelqu'un qui ne sait pas changer un fusible.</p><div class="b"><span class="badge-volt"></span>Badge Volt</div></div></article>
+      <article class="chef" style="--c1:#b0522b;--c2:#4b1d14"><div class="p"><img src="images/persos/kenzo.png" alt="Kenzo"></div><div class="d"><h3>Kenzo</h3><p>Type Combat, au Vieux-Stade. Trois combats d'affilée, sans soin, devant un public qui n'a pas vu de vrai match depuis vingt ans.</p><div class="b"><span class="badge-poing"></span>Badge Poing</div></div></article>
+      <article class="chef" style="--c1:#4fa3c4;--c2:#1d4668"><div class="p"><img src="images/persos/nell.png" alt="Nell"></div><div class="d"><h3>Nell</h3><p>Type Glace, à Givrecime. Elle ne parle plus. Elle répond par signes, et son arène glisse beaucoup.</p><div class="b"><span class="badge-givre"></span>Badge Givre</div></div></article>
+      <article class="chef" style="--c1:#3d5bb0;--c2:#182457"><div class="p"><img src="images/persos/marek.png" alt="Corentin Marek"></div><div class="d"><h3>Corentin Marek</h3><p>Type Dragon, à Haut-Écho. L'ancien rival d'Aurèle. Dans son arène, tes pas te reviennent en retard.</p><div class="b"><span class="badge-echo"></span>Badge Écho</div></div></article>
+      <p class="apres">Avant chaque Champion, sept ou huit dresseurs et des énigmes : des haies à ouvrir, des bassins à vider, des circuits à refermer, de la glace à traverser. Après eux, la Voie Victoire, un Grand Tournoi à trente-deux et la Tour des Quatre.</p>
   </div>
   <div class="bord toits"></div>
 </section>
@@ -91,29 +97,29 @@
   <p class="intro">Arracher un câble, prendre des notes ou ne rien faire n'a pas le même prix. Tes choix construisent ta réputation sur trois axes, Gloire, Savoir et Honneur, et les habitants t'en reparlent.</p>
   <div class="ecrans">
     <figure class="ecran"><div class="cadre"><img src="images/vues/c_starter.png" alt="La Professeure Tanneur te laisse choisir ton premier Pokémon"></div><figcaption><b>Cinq origines au choix</b>L'enfant de la Brume, de l'arène, de Cendre, de l'expédition ou de Lumen. Ton origine change des dialogues et ta réputation de départ.</figcaption></figure>
-    <figure class="ecran"><div class="cadre"><img src="images/vues/c_journal.png" alt="Une fiche du journal de quêtes"></div><figcaption><b>Vingt-huit quêtes à suivre</b>Le journal dit quoi faire, où aller, qui voir et ce que tu gagnes.</figcaption></figure>
+    <figure class="ecran"><div class="cadre"><img src="images/vues/c_journal.png" alt="Une fiche du journal de quêtes"></div><figcaption><b>Quatre-vingt-une quêtes à suivre</b>Le journal dit quoi faire, où aller, qui voir et ce que tu gagnes.</figcaption></figure>
     <figure class="ecran"><div class="cadre"><img src="images/vues/c_carte.png" alt="La carte de Valdoré dans le jeu"></div><figcaption><b>Jamais perdu</b>La carte de la région montre un repère pour chaque objectif.</figcaption></figure>
   </div>
   <div class="bord sapins"></div>
 </section>
 <section class="bande bleue" id="pokemon" style="padding-bottom:70px">
   <h2>Un Pokédex par région</h2>
-  <p class="intro">807 espèces en tout, réparties entre les cinq régions, sans aucune en commun. Valdoré en compte 168. Tes Pokémon et tes objets ne passent la frontière qu'après ta victoire à la Ligue.</p>
+  <p class="intro">807 espèces en tout, réparties entre les cinq régions, sans aucune en commun. Valdoré en compte 185. Tes Pokémon et tes objets ne passent la frontière qu'après ta victoire à la Ligue.</p>
   <div class="starters" style="color:var(--encre)">
     <div class="fen"><div class="t">Brindibou</div><div class="socle"><img src="images/pokemon/722.png" alt=""></div><div class="c" id="s722"></div></div>
     <div class="fen"><div class="t">Feunnec</div><div class="socle"><img src="images/pokemon/653.png" alt=""></div><div class="c" id="s653"></div></div>
     <div class="fen"><div class="t">Otaquin</div><div class="socle"><img src="images/pokemon/728.png" alt=""></div><div class="c" id="s728"></div></div>
   </div>
-  <p>Choisis ton premier Pokémon au laboratoire : il te suivra partout, dans les rues comme sur les sentiers. Voici les soixante-quatre espèces que tu peux déjà rencontrer dans la nature ou à la pêche.</p>
+  <p>Choisis ton premier Pokémon au laboratoire : il te suivra partout, dans les rues comme sur les sentiers. Voici les cent dix espèces que tu peux déjà rencontrer dans la nature ou à la pêche.</p>
   <div class="fen" style="color:var(--encre)"><div class="nuee" id="nuee"></div></div>
 </section>
 
 <section class="bande bleue" id="monde" style="padding-top:20px;background:#1a3260">
   <h2>Cinq régions, une seule vie</h2>
-  <p class="intro">La saga suit ton personnage pendant dix-sept ans, de 11 à 28 ans. Elle est écrite jusqu'au bout. Seule Valdoré est en cours de création : les autres régions arriveront par mises à jour.</p>
+  <p class="intro">La saga suit ton personnage pendant dix-sept ans, de 11 à 28 ans. Elle est écrite jusqu'au bout. Valdoré, la première région, se joue du premier matin jusqu'à la Ligue. Les autres régions arriveront par mises à jour.</p>
   <div class="monde"><img src="images/cine/monde.png" alt="Les cinq régions du monde d'Aster, vues du ciel" width="400" height="240"><span style="left:17%;top:45%">Valdoré</span><span style="left:46%;top:30%">Nordhal</span><span style="left:80%;top:41%">Sablesol</span><span style="left:63%;top:70%">Kaïrane</span><span style="left:29%;top:72%">Néo-Halcyon</span></div>
   <ol class="actes">
-    <li><svg viewBox="0 0 46 72" aria-hidden="true"><path d="M8 71V16L23 2 38 16V71Z" fill="#57a05a" stroke="#07101f" stroke-width="3"/><path d="M23 2 38 16V71H26V16Z" fill="#0003"/><path d="M20 24V60" stroke="#eafff9" stroke-width="4"/></svg><span class="age">11 ans<br>an 1020</span><div><h3>Valdoré : La Voix dans la Brume</h3><p>Côtes de brume, falaises et montagnes. Le Pilier de l'Écho.</p></div><span class="etat">En cours</span></li>
+    <li><svg viewBox="0 0 46 72" aria-hidden="true"><path d="M8 71V16L23 2 38 16V71Z" fill="#57a05a" stroke="#07101f" stroke-width="3"/><path d="M23 2 38 16V71H26V16Z" fill="#0003"/><path d="M20 24V60" stroke="#eafff9" stroke-width="4"/></svg><span class="age">11 ans<br>an 1020</span><div><h3>Valdoré : La Voix dans la Brume</h3><p>Côtes de brume, falaises et montagnes. Le Pilier de l'Écho.</p></div><span class="etat">Jouable</span></li>
     <li><svg viewBox="0 0 46 72" aria-hidden="true"><path d="M8 71V16L23 2 38 16V71Z" fill="#b9d6dc" stroke="#07101f" stroke-width="3"/><path d="M23 2 38 16V71H26V16Z" fill="#0003"/><path d="M20 24V60" stroke="#eafff9" stroke-width="4"/></svg><span class="age">14 ans<br>an 1023</span><div><h3>Nordhal : Le Silence Blanc</h3><p>Fjords, aurores et volcans sous la glace. Le Pilier du Silence est figé depuis des années, et plus aucun écho n'en sort.</p></div><span class="etat prevu">Prévu</span></li>
     <li><svg viewBox="0 0 46 72" aria-hidden="true"><path d="M8 71V16L23 2 38 16V71Z" fill="#d8933c" stroke="#07101f" stroke-width="3"/><path d="M23 2 38 16V71H26V16Z" fill="#0003"/><path d="M20 24V60" stroke="#eafff9" stroke-width="4"/></svg><span class="age">18 ans<br>an 1027</span><div><h3>Sablesol : Ce que le Sable a Oublié</h3><p>Canyons, oasis et cités en ruine. Le Pilier de la Mémoire garde le récit des Résonants, si l'on sait le lire.</p></div><span class="etat prevu">Prévu</span></li>
     <li><svg viewBox="0 0 46 72" aria-hidden="true"><path d="M8 71V16L23 2 38 16V71Z" fill="#3da77d" stroke="#07101f" stroke-width="3"/><path d="M23 2 38 16V71H26V16Z" fill="#0003"/><path d="M20 24V60" stroke="#eafff9" stroke-width="4"/></svg><span class="age">23 ans<br>an 1032</span><div><h3>Kaïrane : Le Souffle des Tempêtes</h3><p>Un archipel de volcans, de récifs et de tempêtes. Le Pilier du Souffle.</p></div><span class="etat prevu">Prévu</span></li>
@@ -126,9 +132,9 @@
   <h2>Où en est le jeu ?</h2>
   <p class="intro">Écho est en cours de développement. Il peut rester des bugs, et l'équilibre des combats change d'une version à l'autre : tes retours aident vraiment.</p>
   <div class="avancee">
-    <div class="fen"><div class="t">Déjà jouable</div><div class="c"><ul><li>Bourg-Brume, Ville-Saule, le Hameau de Silex, Port-Corail et Marais-Cendre</li><li>Quatre longues routes, une mine et un cratère</li><li>Quatre arènes et quatre badges</li><li>Vingt-huit quêtes et six légendes</li><li>L'histoire, jusqu'au Mont Cendre</li></ul></div></div>
-    <div class="fen"><div class="t">Prochaine étape</div><div class="c"><ul><li>La Route 5</li><li>Cité Lumen, la grande ville du Consortium</li><li>Le cinquième badge</li></ul></div></div>
-    <div class="fen"><div class="t">Prévu ensuite</div><div class="c"><ul><li>Le reste de Valdoré et son Grand Tournoi</li><li>Douze carrières, de Professeur à la voie de l'Ombre</li><li>Les quatre autres régions</li><li>Dix fins, dont une secrète</li></ul></div></div>
+    <div class="fen"><div class="t">Déjà jouable</div><div class="c"><ul><li>Tout Valdoré, de Bourg-Brume à la Cité de la Ligue</li><li>Huit arènes, huit badges et la Voie Victoire</li><li>Le Grand Tournoi, le Conseil des Quatre et le titre de Champion</li><li>Onze métiers et quatre-vingt-une quêtes</li><li>Ton personnage à composer : coiffure, chapeau, tenue, couleurs</li><li>L'histoire, jusqu'à la fin du premier acte</li></ul></div></div>
+    <div class="fen"><div class="t">Prochaine étape</div><div class="c"><ul><li>Le jeu en ligne : voir les autres joueurs, échanger, combattre</li><li>L'équilibre des combats, avec vos retours</li><li>Nordhal, la deuxième région</li></ul></div></div>
+    <div class="fen"><div class="t">Prévu ensuite</div><div class="c"><ul><li>Sablesol, Kaïrane et Néo-Halcyon</li><li>La suite des métiers, à l'âge adulte</li><li>La Ligue Mondiale d'Aster</li><li>Dix fins, dont une secrète</li></ul></div></div>
   </div>
   <div class="fen discord" style="margin-top:34px"><div class="t">Le Discord du jeu</div><div class="c"><p>Signale un bug, demande de l'aide pour une énigme, propose une idée ou parle de l'histoire avec les autres joueurs. Les mises à jour y sont annoncées.</p><p><a class="bouton violet discord">Rejoindre le Discord</a></p></div></div>
 <div class="fen telecharger" style="margin-top:34px"><div class="t">Jouer maintenant</div><div class="c deux"><div><p>Le launcher est un petit fichier. Il installe le jeu (environ 370 Mo), puis le garde à jour tout seul. Tes sauvegardes ne bougent jamais. Gratuit, pour Windows.</p><p><a class="bouton" href="Echo.exe">Télécharger pour Windows</a></p><p class="note">Télécharge toujours le launcher depuis ce site. Son empreinte de contrôle est dans <a href="wiki.html#aide">l'aide du wiki</a>.</p></div>
