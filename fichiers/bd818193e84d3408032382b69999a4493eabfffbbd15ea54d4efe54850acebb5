@@ -1,3 +1,22 @@
+# Version 0.12.0 : 29 décembre 2026
+Le monde d'Écho ouvre en ligne : tu n'es plus seul à Valdoré.
+## Nouveautés
+- Les autres joueurs apparaissent dans les villes, sur les routes et dans les maisons, avec leur pseudo, leur style et le Pokémon qui les suit.
+- Mets-toi devant un joueur et appuie sur la touche d'action : tu peux lui faire signe, échanger un Pokémon, le défier ou voir sa fiche.
+- Les échanges : chacun montre un Pokémon, et rien ne part tant que les deux n'ont pas accepté.
+- Les combats entre joueurs : en amical avec toute ton équipe, ou en classé avec trois Pokémon au niveau 50. Le classement est aussi sur le site.
+- Ta partie se garde en ligne, toute seule, chaque minute. Tu la retrouves sur n'importe quel PC avec ton compte.
+- Un nouveau menu « En ligne » : combat classé, classement, joueurs autour de toi, apparence et compte.
+## Corrections
+- Après Marais-Cendre, l'objectif affiché restait « Attends la suite de l'histoire ». Il suit maintenant l'histoire jusqu'à la Ligue.
+- Une fois la Ligue gagnée, le journal te le dit clairement et te rappelle ce qu'il reste à faire.
+## Bon à savoir
+- Il faut maintenant une connexion Internet et un compte gratuit pour jouer : un pseudo et un mot de passe, sans adresse e-mail.
+- Recopie bien le code de secours affiché à la création du compte. Sans lui, un mot de passe oublié est perdu pour de bon.
+- Tu as déjà une partie ? À la première connexion, le jeu te propose de l'emmener en ligne. Tu ne peux le faire qu'une fois par compte, et l'original reste sur ton PC.
+- L'histoire reste la tienne : les autres joueurs ne changent rien à tes quêtes, et ils ne peuvent pas te bloquer le passage.
+- Quelqu'un te dérange ? Devant lui, choisis « Ignorer ou signaler ». Les règles du monde et la page sur ta vie privée sont sur le site.
+- C'est la toute première ouverture. Si quelque chose coince, dis-le sur le Discord.
 # Version 0.11.0 : 29 décembre 2026
 Valdoré est complète : quatre badges de plus, le Mont Écho, et la Ligue jusqu'au titre de Champion.
 ## Nouveautés

@@ -22,10 +22,26 @@ const BADGES = {
 const ici = document.body.dataset.page;
 document.body.insertAdjacentHTML("afterbegin", `<nav class="menu" aria-label="Menu principal"><a class="marque" href="index.html" aria-label="Écho, accueil">ÉCHO</a>${PAGES.map(([u, t]) => `<a class="l" href="${u}"${u === ici ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<a class="l discord large">Discord</a>${LOCAL ? "" : `<a class="bouton petit pousse" href="Echo.exe">Télécharger</a>`}</nav>`);
 document.querySelector("main").insertAdjacentHTML("afterend", `<footer><div class="foule" aria-hidden="true">${["odile", "yann", "heros_m", "noa_m", "timeo", "lise", "goran", "helene", "heros_f", "bastien", "mineuse", "prune", "tanneur", "pecheur", "camelia", "ulrich", "lou", "conteuse", "marin", "gwen"].map(marcheur).join("")}</div>
-<p><strong>Créé par BTV</strong></p><p class="discord"><a class="discord">Rejoindre le Discord du jeu</a></p><p>Écho est un jeu de fans gratuit et non officiel, en cours de développement. Il n'est ni approuvé ni soutenu par Nintendo, Game Freak, Creatures ou The Pokémon Company, à qui appartient la marque Pokémon.</p><p>Moteur : PSDK et Pokémon Studio, par Pokémon Workshop. Les auteurs des ressources graphiques sont cités dans les crédits du jeu.</p></footer>`);
+<p><strong>Créé par BTV</strong></p><p><a href="regles.html">Règles du monde et vie privée</a></p><p class="discord"><a class="discord">Rejoindre le Discord du jeu</a></p><p>Écho est un jeu de fans gratuit et non officiel, en cours de développement. Il n'est ni approuvé ni soutenu par Nintendo, Game Freak, Creatures ou The Pokémon Company, à qui appartient la marque Pokémon.</p><p>Moteur : PSDK et Pokémon Studio, par Pokémon Workshop. Les auteurs des ressources graphiques sont cités dans les crédits du jeu.</p></footer>`);
 if (typeof VERSION !== "undefined") document.querySelectorAll(".version").forEach(e => { e.textContent = VERSION; });
 document.querySelectorAll(".discord").forEach(e => { if (!DISCORD) e.remove(); else if (e.tagName === "A") { e.href = DISCORD; e.target = "_blank"; e.rel = "noopener"; } });
 if (LOCAL) document.querySelectorAll(".telecharger").forEach(e => e.remove());
+
+// Le monde en ligne : combien de joueurs, et les meilleurs dresseurs. Si le serveur ne répond pas, la page n'en parle pas.
+const MONDE = "https://02hcns6.cserverhost.cloud"; // la même adresse que dans scripts\\00700 Saga_EnLigne_Reseau.rb
+const partout = (nom, faire) => document.querySelectorAll(`[data-monde="${nom}"]`).forEach(faire);
+const lire = chemin => fetch(MONDE + chemin, { signal: AbortSignal.timeout(8000) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+partout("fenetre", e => { e.hidden = true; });
+if (document.querySelector('[data-monde="etat"]')) lire("/etat").then(m => {
+  const k = Number(m.en_ligne) || 0;
+  partout("etat", e => { e.textContent = k > 1 ? `${k} joueurs sont en ligne.` : k === 1 ? "Un joueur est en ligne." : "Le monde est ouvert. Entre le premier !"; });
+  if (k) partout("foule", e => { e.textContent = k > 1 ? `${k} joueurs en ligne en ce moment` : "Un joueur en ligne en ce moment"; e.hidden = false; });
+  partout("fenetre", e => { e.hidden = false; });
+}).catch(() => {});
+if (document.querySelector('[data-monde="classement"]')) lire("/classement").then(l => {
+  const lignes = l.slice(0, 10).map((j, i) => `<tr><td>${i + 1}</td><td>${echappe(String(j.pseudo))}</td><td>${Number(j.points)}</td></tr>`).join("");
+  partout("classement", e => { e.innerHTML = lignes ? `<div class="tab"><table><tr><th>Rang</th><th>Dresseur</th><th>Points</th></tr>${lignes}</table></div>` : "<p>Aucun combat classé pour l'instant : la première place est libre.</p>"; });
+}).catch(() => {});
 
 const n = document.getElementById("notes");
 if (n && typeof NOTES !== "undefined") {
