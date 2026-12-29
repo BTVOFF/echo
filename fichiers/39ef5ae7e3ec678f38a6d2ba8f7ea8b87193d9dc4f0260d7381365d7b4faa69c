@@ -1,3 +1,15 @@
+# Version 0.13.0 : 30 décembre 2026
+Tout se fait à la souris, les autres joueurs marchent sans à-coups, et ta partie se garde toute seule.
+## Nouveautés
+- Clique sur un joueur, même de loin : un petit menu s'ouvre à côté de lui pour lui faire signe, échanger, combattre ou voir sa fiche.
+- Clique sur ton personnage : un menu rapide s'ouvre avec ton équipe, ton sac, la carte, tes quêtes et le jeu en ligne. La touche du menu ouvre toujours le grand menu.
+- La souris marche aussi pour te connecter, répondre à une invitation et échanger un Pokémon.
+- Le monde continue de bouger pendant que ces menus sont ouverts.
+- Ta partie se garde toute seule, quelques secondes après chaque chose importante : un combat, un objet, une nouvelle carte, une étape de l'histoire. Une petite disquette te le montre.
+- Si tu fermes la fenêtre pendant que tu te promènes, ta partie est gardée juste avant.
+## Corrections
+- Les autres joueurs avancent d'un pas régulier. Ils ne sautent plus d'une case à l'autre.
+- Sur les écrans rapides, de 120 à 240 images par seconde, certaines pauses des scènes et plusieurs mini-jeux allaient jusqu'à quatre fois trop vite : la luge, la berceuse, la corde, l'écoute, la photo. Ils ont maintenant la même vitesse pour tout le monde.
 # Version 0.12.0 : 29 décembre 2026
 Le monde d'Écho ouvre en ligne : tu n'es plus seul à Valdoré.
 ## Nouveautés
