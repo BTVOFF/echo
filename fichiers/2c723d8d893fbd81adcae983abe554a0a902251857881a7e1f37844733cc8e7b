@@ -1,3 +1,8 @@
+# Version 0.13.1 : 30 décembre 2026
+Le pointeur de la souris suit enfin ta main.
+## Corrections
+- Le pointeur avançait par à-coups, surtout sur les écrans rapides. Il glisse maintenant à la vitesse de ton écran, même pendant un chargement.
+- Il a un nouveau dessin, aux couleurs du jeu, et il grandit avec la fenêtre.
 # Version 0.13.0 : 30 décembre 2026
 Tout se fait à la souris, les autres joueurs marchent sans à-coups, et ta partie se garde toute seule.
 ## Nouveautés
